@@ -80,7 +80,7 @@ npm run check:links -- --network
 6. Deploy from Replit's Publishing tool. A GitHub push updates `main`, but production remains on the previous Replit deployment until the Replit app is published again.
 7. Verify the public domain and crawler endpoints after deploy
 
-**Historical release (30 August 2026):** the design-audit layout/contrast/interaction pass is on GitHub `enzo-prism/canary-foundation` `main`. It is **not** live on canaryfoundation.org until Replit Publish. See [docs/design-audit-2026-08-30.md](./docs/design-audit-2026-08-30.md).
+The [30 August design audit](./docs/design-audit-2026-08-30.md) describes the earlier layout and interaction changes. The September publication record below supersedes its original release status.
 
 ## Public Smoke Checks
 

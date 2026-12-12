@@ -154,7 +154,7 @@ run   = npm run start
 
 The production runtime is the bundled Express server (`dist/index.js`) — not a static host — which is why server-side metadata injection, legacy 301 redirects, `www`→apex canonicalization, crawler-asset serving, and security headers all work. See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for the full deployment guide and smoke checks.
 
-A GitHub `main` push updates source only. **canaryfoundation.org stays on the previous Replit deployment until that app is published again.** The 30 August 2026 design-audit pass is on GitHub `main` and still needs that Replit publish.
+A GitHub `main` push updates source only. **canaryfoundation.org stays on the previous Replit deployment until that app is published again.** See the [December release record](docs/design-2026-12/README.md) for the current verification and rollback procedure.
 
 ## Testing
 
