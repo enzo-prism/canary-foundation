@@ -10,7 +10,7 @@ It is a server-rendered React site served by Express on Replit, with browser hyd
 
 | Area | Choice |
 | --- | --- |
-| Frontend | React 18 + TypeScript, built with **Vite** |
+| Frontend | React 18 + TypeScript, built with **Vite 6** |
 | Routing | [wouter](https://github.com/molefrog/wouter) (lightweight, all pages lazy-loaded) |
 | UI | Radix UI + **shadcn/ui**, Tailwind CSS, Lucide icons |
 | Server state / forms | TanStack Query, React Hook Form + Zod |

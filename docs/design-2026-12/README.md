@@ -26,6 +26,7 @@
 - The interaction pass exercised Chromium (390 × 844, 640 × 400 and 1440 × 900), WebKit (820 × 1040) and Firefox (1280 × 720). It covered preview skip/replay, reduced motion, menus, milestones, gallery, disclosures, program switching, news search/reset, donation links, alternative giving and local contact validation. No live inquiry or payment was submitted.
 - The outbound link scan covered 55 URLs. The Moffitt newsroom endpoint returned 403 to the automated checker. Its [news release](https://www.moffitt.org/newsroom/news-releases/moffitt-names-three-technology-leaders-to-the-melanoma-and-skin-cancer-center-of-excellence-board-of-advisers/) was independently located.
 - Replit blocked the first install for a critical vulnerability. The only critical finding in the npm audit was [proxy-addr](https://github.com/advisories/GHSA-jqcg-44mw-7w3h). The deployment patch updates Express’s transitive dependency from 2.0.7 to 2.0.8 and keeps registry checks enabled. After a clean install, `npm audit --omit=dev` reported 0 critical, 7 high and 2 moderate findings. The remaining findings need separate review.
+- Replit’s second install log explicitly identified Vite 5.4.21 as blocked. The build now uses Vite 6.4.6, compatible with the existing Node 20 runtime and both Vite plugins for React and Tailwind. The full audit no longer flags Vite. Keep both dependency fixes in place if reverting the visual changes.
 
 ## Publish and verify
 
