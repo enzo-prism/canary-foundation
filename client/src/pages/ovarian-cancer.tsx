@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
+import { ProgramSwitcher } from "@/components/program-directory";
 import { ResearchNextSteps } from "@/components/research-next-steps";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -25,6 +26,7 @@ export default function OvarianCancer() {
             <p className="text-xl text-gray-600 leading-relaxed">
               Pioneering early detection for the "silent killer" through biomarker discovery and innovative prevention strategies
             </p>
+            <ProgramSwitcher current="ovarian" />
           </div>
         </div>
       </section>

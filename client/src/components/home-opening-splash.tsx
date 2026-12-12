@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import splashPhoto from "@assets/canary-long-beach-april-2005.jpg";
-import { cn } from "@/lib/utils";
+import thumbnail from "@assets/canary-intro-thumb.webp";
+import { Play, SkipForward } from "lucide-react";
 
 export const HOME_OPENING_SPLASH_STORAGE_KEY = "canary.homeOpeningSplash.shown";
 export const HOME_OPENING_SPLASH_HOLD_MS = 11000;
@@ -9,16 +10,6 @@ export const HOME_OPENING_SPLASH_PHOTO_MS = 5000;
 export const HOME_OPENING_SPLASH_TITLE_MS = 3000;
 export const HOME_OPENING_SPLASH_CAPTION = "Canary Ovarian Cancer Team 2004";
 export const HOME_OPENING_SPLASH_TITLE = "THE BEGINNING.";
-
-type SplashPhase = "hidden" | "visible" | "fading";
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") {
-    return false;
-  }
-
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 // Survives wouter remounts on `/`, resets on a full document load.
 let playedDuringThisDocument = false;
@@ -57,172 +48,78 @@ function markHomeOpeningSplashShown(): void {
   }
 }
 
+// Keep the first-visit sequence inline. Only an explicit replay opens a modal.
 export default function HomeOpeningSplash() {
-  const [phase, setPhase] = useState<SplashPhase>("hidden");
-  const [photoReady, setPhotoReady] = useState(false);
+  const [mode, setMode] = useState<"idle" | "preview" | "replay">("idle");
   const [scene, setScene] = useState<"photo" | "title" | "caption">("photo");
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
-  const photoRef = useRef<HTMLImageElement>(null);
-  const wasVisibleRef = useRef(false);
-
-  // Claim the once-per-session intro only after React commits this component.
-  // Lazy hydration may abandon a render; render-time mutation would skip it.
-  useEffect(() => {
-    if (shouldPlayHomeOpeningSplash()) setPhase("visible");
-  }, []);
-
-  useEffect(() => {
-    if (phase !== "hidden") {
-      wasVisibleRef.current = true;
-    } else if (wasVisibleRef.current) {
-      document.getElementById("main-content")?.focus({ preventScroll: true });
-      wasVisibleRef.current = false;
-    }
-  }, [phase]);
-
-  useEffect(() => {
-    if (photoRef.current?.complete) {
-      setPhotoReady(true);
-    }
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase === "hidden") {
-      return;
-    }
-
-    markHomeOpeningSplashShown();
-  }, [phase]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const play = useRef<HTMLButtonElement>(null);
+  const skip = useRef<HTMLButtonElement>(null);
 
   const dismiss = useCallback(() => {
-    setPhase((current) => {
-      if (current === "hidden" || current === "fading") {
-        return current;
-      }
-
-      return prefersReducedMotion() ? "hidden" : "fading";
-    });
+    if (skip.current === document.activeElement) play.current?.focus({ preventScroll: true });
+    dialog.current?.close();
+    setMode("idle");
+    setScene("photo");
   }, []);
 
   useEffect(() => {
-    if (phase !== "visible") {
-      return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!preference.matches && !window.location.hash && shouldPlayHomeOpeningSplash()) {
+      markHomeOpeningSplashShown();
+      setMode("preview");
     }
+    const stop = () => { if (preference.matches) dismiss(); };
+    preference.addEventListener("change", stop);
+    return () => preference.removeEventListener("change", stop);
+  }, [dismiss]);
 
-    if (!photoReady) {
-      return;
-    }
-
-    const titleTimer = window.setTimeout(() => setScene("title"), HOME_OPENING_SPLASH_PHOTO_MS);
-    const captionTimer = window.setTimeout(() => setScene("caption"), HOME_OPENING_SPLASH_PHOTO_MS + HOME_OPENING_SPLASH_TITLE_MS);
-    const timer = window.setTimeout(dismiss, HOME_OPENING_SPLASH_HOLD_MS);
+  useEffect(() => {
+    if (mode === "idle") return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) dismiss();
+    };
+    const title = window.setTimeout(() => setScene("title"), HOME_OPENING_SPLASH_PHOTO_MS);
+    const caption = window.setTimeout(() => setScene("caption"), HOME_OPENING_SPLASH_PHOTO_MS + HOME_OPENING_SPLASH_TITLE_MS);
+    const end = window.setTimeout(dismiss, HOME_OPENING_SPLASH_HOLD_MS);
+    window.addEventListener("keydown", escape);
     return () => {
-      window.clearTimeout(titleTimer);
-      window.clearTimeout(captionTimer);
-      window.clearTimeout(timer);
+      [title, caption, end].forEach(timer => window.clearTimeout(timer));
+      window.removeEventListener("keydown", escape);
     };
-  }, [dismiss, phase, photoReady]);
+  }, [mode, dismiss]);
 
-  useEffect(() => {
-    if (phase !== "fading") {
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      setPhase("hidden");
-    }, HOME_OPENING_SPLASH_FADE_MS);
-    return () => window.clearTimeout(timer);
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase === "hidden") {
-      return;
-    }
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Tab") {
-        event.preventDefault();
-        skipRef.current?.focus();
-      }
-      if (event.key === "Escape") {
-        event.preventDefault();
-        dismiss();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [dismiss, phase]);
-
-  useEffect(() => {
-    if (phase === "hidden") {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    overlayRef.current?.focus({ preventScroll: true });
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [phase]);
-
-  if (phase === "hidden") {
-    return null;
-  }
-
+  const caption = scene === "caption" ? HOME_OPENING_SPLASH_CAPTION : HOME_OPENING_SPLASH_TITLE;
   return (
-    <div
-      ref={overlayRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={HOME_OPENING_SPLASH_TITLE}
-      tabIndex={-1}
-      onClick={dismiss}
-      className={cn(
-        "fixed inset-0 z-[200] flex cursor-pointer items-center justify-center overflow-hidden bg-black outline-none",
-        "transition-opacity duration-500 ease-out",
-        phase === "fading" ? "opacity-0" : "opacity-100",
-        "motion-reduce:transition-none",
-      )}
-    >
-      <img
-        src={splashPhoto}
-        alt="Canary Foundation gathering in Long Beach, April 2005"
-        onLoad={() => setPhotoReady(true)}
-        onError={() => setPhotoReady(true)}
-        ref={photoRef}
-        className={cn(
-          "absolute inset-0 h-full w-full object-cover",
-          photoReady ? "opacity-100" : "opacity-0",
-        )}
-      />
-      <div
-        className={cn(
-          "absolute inset-0 bg-black/50 transition-opacity duration-500 motion-reduce:transition-none",
-          photoReady && scene !== "photo" ? "opacity-100" : "opacity-0",
-        )}
-        aria-hidden="true"
-      />
-      {photoReady && scene !== "photo" && <div className="relative z-10 max-w-5xl px-6 text-center">
-        <p className="sr-only">Press Escape or click to skip.</p>
-        <p key={scene} className={cn(
-          "animate-in fade-in duration-500 motion-reduce:animate-none font-sans font-bold uppercase text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.75)]",
-          scene === "caption" ? "text-2xl tracking-[0.08em] sm:text-3xl md:text-4xl" : "text-4xl tracking-[0.22em] sm:text-5xl md:text-6xl lg:text-7xl",
-        )}>
-          {scene === "caption" ? HOME_OPENING_SPLASH_CAPTION : HOME_OPENING_SPLASH_TITLE}
-        </p>
-      </div>}
-      <button
-        ref={skipRef}
-        type="button"
-        onClick={dismiss}
-        className="absolute bottom-8 right-6 z-20 min-h-11 rounded-full border border-white/40 bg-black/60 px-6 text-sm font-medium text-white transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:right-10"
-      >
-        Skip intro
+    <div className="intro">
+      <button ref={play} className="play-story" aria-label="Play The Beginning, 11 seconds" type="button"
+        onClick={() => {
+          setScene("photo");
+          setMode("replay");
+          dialog.current?.showModal();
+          requestAnimationFrame(() => dialog.current?.querySelector("button")?.focus());
+        }}>
+        <span className="intro-photo">
+          <img src={thumbnail} alt="" width="90" height="54" />
+          {mode === "preview" && <span className="intro-progress" style={{ animationDuration: HOME_OPENING_SPLASH_HOLD_MS + "ms" }} />}
+          <Play size={16} fill="currentColor" aria-hidden="true" />
+        </span>
+        <span>{mode === "preview" && scene !== "photo" ? caption : "The beginning"}
+          <small>{mode === "preview" ? "Play full screen" : "Watch intro · 0:11"}</small>
+        </span>
       </button>
+      {mode === "preview" && (
+        <button ref={skip} aria-label="Skip intro" type="button" onClick={dismiss}><SkipForward size={16} aria-hidden="true" /></button>
+      )}
+      <dialog ref={dialog} aria-label="The beginning" onCancel={dismiss} onClick={dismiss}>
+        {mode === "replay" && (
+          <>
+            <img src={splashPhoto} alt="Canary Foundation gathering in Long Beach, April 2005" onError={dismiss} />
+            {scene !== "photo" && <p key={scene} style={{ animationDuration: HOME_OPENING_SPLASH_FADE_MS + "ms" }}>{caption}</p>}
+            <button type="button">Skip intro</button>
+          </>
+        )}
+      </dialog>
     </div>
   );
 }

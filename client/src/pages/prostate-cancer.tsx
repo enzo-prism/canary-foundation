@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ProgramSwitcher } from "@/components/program-directory";
 import { ResearchNextSteps } from "@/components/research-next-steps";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -25,6 +26,7 @@ export default function ProstateCancer() {
             <p className="text-xl text-gray-600 leading-relaxed">
               Leading groundbreaking studies that shape national screening guidelines and improve outcomes for men worldwide
             </p>
+            <ProgramSwitcher current="prostate" />
           </div>
         </div>
       </section>

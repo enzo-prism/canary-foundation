@@ -4,7 +4,9 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowUpRight, Dna, ScanLine, Waves, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+import { ProgramDirectory } from "@/components/program-directory";
 
 export default function Programs() {
   useEffect(() => {
@@ -16,24 +18,12 @@ export default function Programs() {
       <Header />
       
       <main id="main-content" tabIndex={-1}>
-        <section className="border-b border-[#e4e6dc] bg-[#f8f7f2] py-12 md:py-20">
-          <div className="container mx-auto max-w-6xl px-5 md:px-8">
+        <section className="program-intro">
+          <div className="page-width">
             <p className="eyebrow mb-5">Our science / Research programs</p>
-            <h1 className="max-w-3xl font-serif text-5xl font-normal leading-[1.1] text-dark md:text-6xl">Research with a shared purpose.</h1>
+            <h1 className="max-w-3xl font-serif text-5xl font-normal leading-[1.1] text-dark md:text-6xl">Cancer research programs</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#64695a]">Explore our work in prostate, ovarian, pancreatic, and lung cancer, and the science connecting earlier detection with better decisions.</p>
-            <nav aria-label="Choose a cancer research program" className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                { name: "Prostate cancer", path: "prostate", icon: ShieldCheck },
-                { name: "Ovarian cancer", path: "ovarian", icon: Dna },
-                { name: "Pancreatic cancer", path: "pancreatic", icon: Waves },
-                { name: "Lung cancer", path: "lung", icon: ScanLine },
-              ].map(({ name, path, icon: Icon }) => (
-                <Link key={path} href={`/science/programs/tumors/${path}`} className="group flex min-h-24 items-center gap-3 rounded-xl border border-[#e0e3d7] bg-white p-4 transition-colors hover:border-[#b7c29f] hover:bg-[#fcfdf8]">
-                  <span className="science-icon"><Icon aria-hidden="true" strokeWidth={1.6} /></span>
-                  <span className="text-sm font-semibold text-dark">{name}</span><ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-[#69754b]" />
-                </Link>
-              ))}
-            </nav>
+            <ProgramDirectory />
           </div>
         </section>
         {/* Research context */}

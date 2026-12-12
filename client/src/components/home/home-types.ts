@@ -5,8 +5,6 @@ export type TimelineEvent = {
   year: number;
   title: string;
   description: string;
-  icon: LucideIcon;
-  category: string;
 };
 
 export type HeroImage = {
@@ -24,11 +22,8 @@ export type ProgramCard = {
 
 export type HomeInteractiveProps = {
   timelineEvents: TimelineEvent[];
-  selectedTimelineItem: number | null;
-  setSelectedTimelineItem: Dispatch<SetStateAction<number | null>>;
-  timelineRef: Ref<HTMLDivElement>;
-  scrollTimeline: (direction: -1 | 1) => void;
-  prefersReducedMotion: boolean;
+  selectedTimelineItem: number;
+  setSelectedTimelineItem: Dispatch<SetStateAction<number>>;
   videoRef: Ref<HTMLVideoElement>;
   isVideoPlaying: boolean;
   setIsVideoPlaying: Dispatch<SetStateAction<boolean>>;

@@ -69,7 +69,7 @@ const scientificPrograms: ScientificProgram[] = [
         credentials: "MD, PhD",
         role: "Franklin Payne Professor of Pathology in Obstetrics and Gynecology",
         institution: "University of Pennsylvania",
-        profileUrl: "https://www.med.upenn.edu/apps/faculty/index.php/g275/p8790102",
+        profileUrl: "https://www.med.upenn.edu/drapkinlab/current-members.html",
       },
       {
         name: "Charles Drescher",

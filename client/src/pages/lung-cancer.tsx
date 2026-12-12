@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ProgramSwitcher } from "@/components/program-directory";
 import { ResearchNextSteps } from "@/components/research-next-steps";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -24,6 +25,7 @@ export default function LungCancer() {
             <p className="text-xl text-gray-600 leading-relaxed">
               Pioneering early detection methods for lung cancer, including research for never-smokers and high-risk populations
             </p>
+            <ProgramSwitcher current="lung" />
           </div>
         </div>
       </section>

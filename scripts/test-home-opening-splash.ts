@@ -9,7 +9,7 @@ const splashPath = "client/src/components/home-opening-splash.tsx";
 const photoPath = "attached_assets/canary-long-beach-april-2005.jpg";
 const splash = read(splashPath);
 const app = read("client/src/App.tsx");
-const home = read("client/src/pages/home.tsx");
+const hero = read("client/src/components/home/home-upper.tsx");
 const seo = read("shared/seo.ts");
 
 assert.equal(existsSync(resolve(root, photoPath)), true, `${photoPath} must be committed`);
@@ -32,8 +32,9 @@ assert.match(splash, /Canary Ovarian Cancer Team 2004/);
 assert.match(splash, /Escape/);
 assert.match(splash, /onClick=\{dismiss\}/);
 assert.match(splash, /prefers-reduced-motion: reduce/);
-assert.match(splash, /object-cover/);
-assert.match(splash, /fixed inset-0/);
+assert.match(splash, /showModal/, "Full-screen replay remains available");
+assert.match(splash, /!preference.matches/, "Respect reduced motion on first visit");
+assert.doesNotMatch(splash, /document.body.style.overflow|fixed inset-0/, "The inline intro must not block navigation");
 assert.doesNotMatch(
   splash,
   /Don Listwin|Founder/,
@@ -45,13 +46,8 @@ assert.doesNotMatch(
   "Splash must not add extra marketing copy",
 );
 
-assert.match(app, /import HomeOpeningSplash from "@\/components\/home-opening-splash"/);
-assert.match(
-  app,
-  /mounted && normalizeRoutePath\(location\) === "\/" \? <HomeOpeningSplash \/>/,
-  "Splash must mount only on the homepage after hydration",
-);
-assert.doesNotMatch(home, /HomeOpeningSplash/, "Keep splash wiring in App.tsx, not Home");
+assert.doesNotMatch(app, /HomeOpeningSplash/, "Load the intro only with the home route");
+assert.match(hero, /<HomeOpeningSplash \/>/, "Keep the preview in the hero");
 assert.doesNotMatch(
   seo,
   /opening-splash|THE BEGINNING/,

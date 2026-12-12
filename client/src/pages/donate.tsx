@@ -4,7 +4,7 @@ import Footer from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Mail, HeartHandshake, Landmark, PiggyBank, Car, Gift, ShieldCheck, Quote } from "lucide-react";
+import { ArrowUpRight, Mail, HeartHandshake, Landmark, PiggyBank, Car, Gift, ShieldCheck, Quote } from "lucide-react";
 import { trackClick, trackOutboundLink } from "@/lib/analytics";
 import { trackDonorboxLead } from "@/lib/ga4";
 import { Link } from "wouter";
@@ -23,18 +23,18 @@ export default function Donate() {
 
       <main id="main-content" tabIndex={-1}>
         {/* Hero */}
-        <section className="bg-gradient-to-b from-primary/10 to-white py-16 md:py-24">
+        <section className="donation-intro">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold text-dark mb-6">
-                Take Action
+                Support early detection
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed">
                 You can contribute to Canary in many ways—make a financial gift, donate appreciated assets, or support us through other giving options.
                 Do something now—cancer won’t wait.
               </p>
 
-              <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-start justify-center gap-3">
                 <div className="flex flex-col items-center gap-1">
                   <Button asChild className="h-12 bg-primary px-8 text-dark hover:bg-primary-dark">
                     <a
@@ -47,10 +47,10 @@ export default function Donate() {
                         trackDonorboxLead("donate_primary");
                       }}
                     >
-                      Donate Online
+                      Donate Online <ArrowUpRight size={18} aria-hidden="true" />
                     </a>
                   </Button>
-                  <p className="text-sm text-gray-600">(opens Donorbox, secure)</p>
+                  <p className="text-sm text-gray-600">Opens Donorbox in a new tab</p>
                 </div>
                 <Button asChild variant="outline" className="h-12 px-8">
                   <a href="#other-ways">
@@ -126,10 +126,10 @@ export default function Donate() {
                                   trackDonorboxLead("donate_secondary");
                                 }}
                               >
-                                Donate Online
+                                Donate Online <ArrowUpRight size={18} aria-hidden="true" />
                               </a>
                             </Button>
-                            <p className="text-sm text-gray-600">(opens Donorbox, secure)</p>
+                            <p className="text-sm text-gray-600">Opens Donorbox in a new tab</p>
                           </div>
                           <Button asChild variant="outline">
                             <a href={`mailto:${DONATE_EMAIL}`}>

@@ -19,7 +19,9 @@ export function HomeMiddle({
 }: HomeInteractiveProps) {
   return (
     <>
-      {/* Leadership Section */}
+      <div className="page-width">
+        <details className="deep-dive">
+          <summary>Leadership, staff and board</summary>
       <section id="leadership" className="border-t border-stone-200/70 bg-[#f8f7f2] py-20 md:py-28">
         <div className="container mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-6xl mx-auto">
@@ -306,6 +308,9 @@ export function HomeMiddle({
         </div>
       </section>
 
+        </details>
+        <details className="deep-dive" onToggle={e => { if (!e.currentTarget.open) setIsCarouselPlaying(false); }}>
+          <summary>Community photos and research impact</summary>
       {/* Features Photos of Canary Foundation Supporters */}
       <section className="border-t border-stone-200/70 bg-[#f8f7f2] py-20 md:py-28">
         <div className="container mx-auto max-w-7xl px-5 sm:px-8">
@@ -517,6 +522,8 @@ export function HomeMiddle({
           </div>
         </div>
       </section>
+        </details>
+      </div>
     </>
   );
 }

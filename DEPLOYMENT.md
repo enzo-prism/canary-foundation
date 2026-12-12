@@ -1,5 +1,9 @@
 # Canary Foundation Production Deployment Guide
 
+## December 2026 design release
+
+Use the [design and QA record](docs/design-2026-12/README.md) and [Canary Foundation Publishing](https://replit.com/@enzo78/Canary-Foundation?deploymentPane=true). Verify the working tree and upstream before pulling. Keep local Replit publication checkpoints off GitHub. After publishing, check the new homepage, program switcher, News filters, mobile Donate link and contact form. Confirm the production entry changed and the 2025 Form 990 still opens.
+
 ## Runtime
 
 The site is deployed on **Replit** (autoscale deployment). The live app is the bundled Express server at `dist/index.js`, started with `npm run start`. Replit's deployment build/run commands are defined in `.replit` (`build = npm run build`, `run = npm run start`).
@@ -76,7 +80,7 @@ npm run check:links -- --network
 6. Deploy from Replit's Publishing tool. A GitHub push updates `main`, but production remains on the previous Replit deployment until the Replit app is published again.
 7. Verify the public domain and crawler endpoints after deploy
 
-**Current release (30 August 2026):** the design-audit layout/contrast/interaction pass is on GitHub `enzo-prism/canary-foundation` `main`. It is **not** live on canaryfoundation.org until Replit Publish. See [docs/design-audit-2026-08-30.md](./docs/design-audit-2026-08-30.md).
+**Historical release (30 August 2026):** the design-audit layout/contrast/interaction pass is on GitHub `enzo-prism/canary-foundation` `main`. It is **not** live on canaryfoundation.org until Replit Publish. See [docs/design-audit-2026-08-30.md](./docs/design-audit-2026-08-30.md).
 
 ## Public Smoke Checks
 

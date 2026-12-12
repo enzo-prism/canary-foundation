@@ -101,6 +101,8 @@ See [the September 2026 SEO/AEO audit](docs/seo-aeo-audit-2026-09-06.md) for fin
 
 ## Design and loading
 
+The [11 December 2026 design and QA record](docs/design-2026-12/README.md) covers the responsive homepage, inline intro and full-screen replay, program navigation, News search, giving flow, cross-browser tests and rollback. The first-visit preview no longer blocks navigation. Run `npm run test:home-splash` after intro changes.
+
 The [September design polish](docs/design-polish-2026-09-06.md) documents the editorial homepage, program chooser, navigation/footer, accessible motion, and measured loading changes. Production uses the Vite manifest to preload the current route; `shared/route-module-ids.ts` must track App routes. Run `BASE_URL=http://localhost:5000 npm run test:loading` against a fresh production build. Optional media starts paused and the logo film downloads only on play.
 
 ## September 20 punch-list implementation
@@ -109,7 +111,7 @@ See [the item-by-item verification and release status](docs/punch-list-2026-09-2
 
 All four recordings have labeled players and explicit MP3 downloads through `/api/oral-history/episodes/:episode/download`. Downloads stream from the fixed public Listwin Ventures recordings, with attachment headers, range support, and bounded failure handling. No recording is uploaded or duplicated by this change. Run `npm run test:oral-history-downloads` and `BASE_URL=http://localhost:5000 npm run test:ssr` after changes.
 
-Q4 and CTUC remain private preparation until approved public copy arrives. The contact form already exists; the ambiguous “both websites” inquiry request does not authorize changing its fields. The existing live splash still needs documented review before a further production release under the current punch list.
+Q4 and CTUC remain private preparation until approved public copy arrives. The contact form already exists; the ambiguous “both websites” inquiry request does not authorize changing its fields. The December design record supersedes the September splash implementation. The photo date discrepancy remains open.
 
 ## Content model
 

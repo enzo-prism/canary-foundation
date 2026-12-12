@@ -1,80 +1,97 @@
+import { ArrowRight, Microscope, Users, Shield, Target, Lightbulb, GraduationCap, Share2, Handshake, Stethoscope, Play, Pause } from "lucide-react";
+import { ProgramDirectory } from "@/components/program-directory";
+import HomeOpeningSplash from "@/components/home-opening-splash";
+import cell from "@assets/canary-cell-1536.webp";
+import smallCell from "@assets/canary-cell-768.webp";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Dna, ScanLine, Waves, ShieldCheck, FileText, Pause, Play, Star, Stethoscope, Users, Shield, Microscope, Target, Lightbulb, GraduationCap, Share2, Handshake } from "lucide-react";
 import { Link } from "wouter";
 import { trackClick, trackVideo } from "@/lib/analytics";
 import canaryAnimatedVideo from "@assets/canary foundation animated video_1753284730466.mp4";
 import type { HomeInteractiveProps } from "./home-types";
 
-const FEATURED_REPORT_PATH = "/blog/canary-foundation-program-report-2025";
 
-export function HomeUpper({
-  timelineEvents,
-  selectedTimelineItem,
-  setSelectedTimelineItem,
-  timelineRef,
-  scrollTimeline,
-  prefersReducedMotion,
-  videoRef,
-  isVideoPlaying,
-  setIsVideoPlaying,
-  programCards,
-}: HomeInteractiveProps) {
+export function HomeUpper() {
   return (
     <>
       <section id="home" className="canary-hero">
-        <div className="container mx-auto px-5 md:px-8">
-          <div className="canary-hero-grid">
-            <div className="canary-hero-copy">
-              <p className="eyebrow"><span className="eyebrow-marker" /> Early cancer detection. Since 2004.</p>
-              <h1>Finding cancer earlier.<br /><span>Changing what’s possible.</span></h1>
-              <p className="canary-hero-description">
-                Canary Foundation is a nonprofit that funds research into early cancer detection. We bring scientists together to develop the biomarkers and imaging technologies that move the field forward.
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Button asChild size="lg" className="hero-primary">
-                  <Link href="/science/programs" onClick={() => trackClick("explore_programs_hero", "cta")}>Explore our research <ArrowRight aria-hidden="true" /></Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="hero-secondary">
-                  <Link href="/donate" onClick={() => trackClick("support_research_hero", "cta")}>Support the science <ArrowUpRight aria-hidden="true" /></Link>
-                </Button>
-              </div>
-              <Link href={FEATURED_REPORT_PATH} className="hero-report-link" onClick={() => trackClick("hero_report_callout", "home_hero")}>
-                <FileText aria-hidden="true" className="h-4 w-4 shrink-0" />
-                <span>Inside our 2025 program highlights</span><ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+        <div className="hero-field" aria-hidden="true">
+          <img alt="" src={cell} srcSet={smallCell + " 768w, " + cell + " 1536w"}
+            sizes="(max-width: 760px) 100vw, 66vw" width="1536" height="1024" />
+        </div>
+        <div className="page-width">
+          <div className="hero-copy">
+            <p className="eyebrow">Early detection research since 2004</p>
+            <h1>Finding cancer <em>earlier.</em></h1>
+            <p className="hero-deck">
+              Canary Foundation funds research into biomarkers and imaging technologies to help scientists detect cancer at its earliest stages.
+            </p>
+            <div className="hero-actions">
+              <Link href="/science/programs" className="sun-button" onClick={() => trackClick("explore_programs_hero", "cta")}>
+                Explore our research <ArrowRight size={19} aria-hidden="true" />
               </Link>
+              <HomeOpeningSplash />
             </div>
-            <nav className="research-index" aria-label="Explore cancer research">
-              <div className="research-index-heading"><span className="eyebrow">The work ahead</span><span className="research-index-count">01 — 04</span></div>
-              <h2>Four cancer programs.<br />One shared purpose.</h2>
-              <div className="research-index-links">
-                {[
-                  { label: "Prostate cancer", detail: "Surveillance & inherited risk", href: "prostate", icon: ShieldCheck },
-                  { label: "Ovarian cancer", detail: "Biomarkers & prevention research", href: "ovarian", icon: Dna },
-                  { label: "Pancreatic cancer", detail: "Imaging & early detection", href: "pancreatic", icon: Waves },
-                  { label: "Lung cancer", detail: "Biomarkers & screening research", href: "lung", icon: ScanLine },
-                ].map(({ label, detail, href, icon: Icon }) => (
-                  <Link key={href} href={`/science/programs/tumors/${href}`} className="research-index-link">
-                    <span className="science-icon"><Icon aria-hidden="true" strokeWidth={1.6} /></span>
-                    <span className="min-w-0"><span className="research-index-label">{label}</span><span className="research-index-detail">{detail}</span></span>
-                    <ArrowUpRight aria-hidden="true" className="research-index-arrow" />
-                  </Link>
-                ))}
-              </div>
-              <Link href="/science/programs/team-updates" className="research-index-footer">Read the latest team reports <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-            </nav>
-          </div>
-          <div className="canary-impact" aria-label="Canary Foundation at a glance">
-            <div><strong>2004</strong><span>Our founding year</span></div>
-            <div><strong>4</strong><span>Cancer research programs</span></div>
-            <div><strong>Shared science</strong><span>Biomarkers, imaging & collaboration</span></div>
-            <Link href="/about/overview">Get to know Canary <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
+      <section id="programs" className="program-band">
+        <div className="page-width">
+          <div className="section-row">
+            <h2>Research programs</h2>
+            <Link href="/science/programs/team-updates" className="more-link">Team reports <ArrowRight size={17} aria-hidden="true" /></Link>
+          </div>
+          <ProgramDirectory />
+        </div>
+      </section>
+    </>
+  );
+}
 
+export function FoundationArchive({
+  timelineEvents, selectedTimelineItem, setSelectedTimelineItem, videoRef, isVideoPlaying,
+  setIsVideoPlaying, programCards,
+}: HomeInteractiveProps) {
+  const event = timelineEvents[selectedTimelineItem];
+  return (
+    <>
+      <section id="timeline" className="story-band">
+        <div className="page-width story-grid">
+          <div>
+            <p className="eyebrow">Our history</p>
+            <h2>How Canary began</h2>
+            <p>Don Listwin founded Canary Foundation in 2004 after losing his mother, Grace, to ovarian cancer.</p>
+            <Link href="/oral-history" className="more-link">Listen to Don’s story <ArrowRight size={17} aria-hidden="true" /></Link>
+          </div>
+          <div className="milestones">
+            <div className="flex items-center gap-2">
+              <label className="sr-only" htmlFor="milestone">Choose a milestone</label>
+              <select id="milestone" value={selectedTimelineItem} onChange={(e) => setSelectedTimelineItem(Number(e.target.value))}>
+                {timelineEvents.map((entry, i) => <option key={i} value={i}>{entry.year} · {entry.title}</option>)}
+              </select>
+              {[-1, 1].map(step => (
+                <button key={step} type="button" disabled={!timelineEvents[selectedTimelineItem + step]}
+                  aria-label={step === 1 ? "Next milestone" : "Previous milestone"}
+                  onClick={() => setSelectedTimelineItem(selectedTimelineItem + step)}>
+                  <ArrowRight size={19} aria-hidden="true" className={step === 1 ? "" : "rotate-180"} />
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <div key={selectedTimelineItem} className="milestone-copy">
+                <span>{event.year}</span>
+                <h3>{event.title}</h3>
+                <p>{event.description}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="page-width">
+        <details className="deep-dive" onToggle={e => { if (!e.currentTarget.open) setIsVideoPlaying(false); }}>
+          <summary>Research methods and the Canary Center</summary>
       {/* Programs Section */}
-      <section id="programs" className="py-16 md:py-20 bg-light">
+      <section id="research-methods" className="py-16 md:py-20 bg-light">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-dark mb-6">Research Programs</h2>
@@ -98,7 +115,7 @@ export function HomeUpper({
             {programCards.map((program) => {
               const Icon = program.icon;
               return (
-                <Card key={program.title} className="program-card flex h-full flex-col bg-white">
+                <Card key={program.title} className="flex h-full flex-col bg-white">
                   <div className="flex items-center gap-4 px-6 pt-6">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary">
                       <Icon aria-hidden="true" strokeWidth={1.6} className="h-5 w-5 text-dark" />
@@ -323,120 +340,6 @@ export function HomeUpper({
           </div>
         </div>
       </section>
-      {/* Interactive Timeline */}
-      <section id="timeline" className="py-16 md:py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-dark mb-6">Our Journey</h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
-                From a personal tragedy to groundbreaking research—explore two decades of advancing early cancer detection.
-              </p>
-            </div>
-
-            {/* Horizontal Timeline Container */}
-            <div className="relative">
-              <button
-                type="button"
-                className="absolute left-0 top-20 z-20 hidden h-10 w-10 -translate-x-1 items-center justify-center rounded-full border border-gray-200 bg-white text-dark shadow-md hover:bg-gray-50 md:inline-flex"
-                aria-label="Scroll timeline backward"
-                onClick={() => scrollTimeline(-1)}
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                className="absolute right-0 top-20 z-20 hidden h-10 w-10 translate-x-1 items-center justify-center rounded-full border border-gray-200 bg-white text-dark shadow-md hover:bg-gray-50 md:inline-flex"
-                aria-label="Scroll timeline forward"
-                onClick={() => scrollTimeline(1)}
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <div ref={timelineRef} className="relative overflow-x-auto pb-8 md:px-8">
-              {/* Horizontal Timeline Line */}
-              <div className="relative min-w-max">
-                <div className="absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-200 via-primary to-gray-200 opacity-30"></div>
-
-                {/* Timeline Items Grid */}
-                <div className="flex space-x-8 min-w-max px-4">
-                  {timelineEvents.map((event, index) => {
-                    const isSelected = selectedTimelineItem === index;
-                    const IconComponent = event.icon;
-
-                    const getCategoryStyle = (category: string) => {
-                      switch (category) {
-                        case "founding": return { bg: "bg-gray-600", text: "text-gray-600", border: "border-gray-600" };
-                        case "research": return { bg: "bg-gray-500", text: "text-gray-500", border: "border-gray-500" };
-                        case "milestone": return { bg: "bg-primary", text: "text-primary", border: "border-primary" };
-                        case "breakthrough": return { bg: "bg-primary", text: "text-primary", border: "border-primary" };
-                        case "memorial": return { bg: "bg-gray-400", text: "text-gray-400", border: "border-gray-400" };
-                        case "future": return { bg: "bg-gray-700", text: "text-gray-700", border: "border-gray-700" };
-                        default: return { bg: "bg-primary", text: "text-primary", border: "border-primary" };
-                      }
-                    };
-
-                    const categoryStyle = getCategoryStyle(event.category);
-
-                    return (
-                      <div
-                        key={index}
-                        className="flex-shrink-0 relative"
-                        style={{ width: '280px' }}
-                      >
-                        {/* Timeline Dot with Icon */}
-                        <div
-                          className={`relative mx-auto w-12 h-12 rounded-full border-4 border-white shadow-lg transition-[color,background-color,border-color,transform,box-shadow] duration-300 ${
-                            categoryStyle.bg
-                          } ${isSelected ? 'scale-110' : 'hover:scale-105'} flex items-center justify-center cursor-pointer z-10`}
-                          onClick={() => setSelectedTimelineItem(isSelected ? null : index)}
-                        >
-                          <IconComponent className="w-5 h-5 text-dark" />
-                        </div>
-
-                        {/* Year Label */}
-                        <div className={`text-center mt-4 mb-3 text-xl font-bold ${categoryStyle.text}`}>
-                          {event.year}
-                        </div>
-
-                        {/* Content Card */}
-                        <Card
-                          className={`min-h-[12rem] cursor-pointer bg-white transition-[color,background-color,border-color,transform,box-shadow] duration-300 hover:shadow-lg ${
-                            isSelected ? `shadow-lg ring-2 ${categoryStyle.border}` : ""
-                          }`}
-                          onClick={() => setSelectedTimelineItem(isSelected ? null : index)}
-                        >
-                          <CardContent className="flex h-full flex-col p-4">
-                            <div className="mb-2 flex items-start justify-between">
-                              <div className={`rounded-full px-2 py-1 text-xs font-semibold text-dark ${categoryStyle.bg}`}>
-                                {event.category}
-                              </div>
-                            </div>
-                            <h3 className="mb-2 text-sm font-semibold text-dark">{event.title}</h3>
-                            <p className="flex-1 text-xs text-gray-600">
-                              {event.description}
-                            </p>
-                          </CardContent>
-                        </Card>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Scroll hint */}
-              <div className="mt-6 flex justify-center">
-                <div className="flex items-center text-sm text-gray-500">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  <span>Scroll to explore the timeline</span>
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </div>
-              </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Animated Logo Video Section */}
       <section className="py-12 md:py-16 bg-gradient-to-b from-light to-white">
         <div className="container mx-auto px-4">
@@ -493,6 +396,8 @@ export function HomeUpper({
         </div>
       </section>
 
+        </details>
+      </div>
     </>
   );
 }

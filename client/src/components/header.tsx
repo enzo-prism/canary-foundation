@@ -111,7 +111,7 @@ function NavItems({ items, location, onNavigate, depth = 0 }: {
           {item.path && (
             <Link href={item.path} onClick={onNavigate}
               aria-current={location === item.path ? "page" : undefined}
-              className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm leading-snug transition-colors motion-reduce:transition-none ${focusStyle} ${location === item.path ? "bg-[#ffc400]/20 font-semibold text-[#242722]" : "text-[#50544b] hover:bg-black/[0.04] hover:text-[#242722]"}`}>
+              className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm leading-snug transition-colors motion-reduce:transition-none ${focusStyle} ${location === item.path ? "bg-[#ffc400]/20 font-semibold text-[#242722]" : "text-[#324e59] hover:bg-black/[0.04] hover:text-[#242722]"}`}>
               {item.name}
               {location === item.path && <span aria-hidden="true" className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-[#8a6800]" />}
             </Link>
@@ -146,7 +146,7 @@ export default function Header() {
         setIsMenuOpen(false);
       }
     };
-    const breakpoint = window.matchMedia("(min-width: 1280px)");
+    const breakpoint = window.matchMedia("(min-width: 1080px)");
     const closeOnResize = () => { setOpenDropdown(null); setIsMenuOpen(false); };
     document.addEventListener("pointerdown", closeOutside);
     breakpoint.addEventListener("change", closeOnResize);
@@ -162,11 +162,21 @@ export default function Header() {
   }, [isMenuOpen]);
 
   const closeMenus = () => { setOpenDropdown(null); setIsMenuOpen(false); };
-  const handleEscape = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key !== "Escape") return;
-    if (isMenuOpen) { event.preventDefault(); setIsMenuOpen(false); mobileToggleRef.current?.focus(); }
-    else if (openDropdown) { event.preventDefault(); desktopButtonRefs.current[openDropdown]?.focus(); setOpenDropdown(null); }
-  };
+  // Safari can leave focus on the document after tapping a disclosure.
+  useEffect(() => {
+    if (!isMenuOpen && !openDropdown) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      if (isMenuOpen) mobileToggleRef.current?.focus();
+      if (openDropdown) desktopButtonRefs.current[openDropdown]?.focus();
+      setOpenDropdown(null);
+      setIsMenuOpen(false);
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isMenuOpen, openDropdown]);
+
   const topLink = `inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#242722] transition-colors hover:bg-black/[0.04] motion-reduce:transition-none ${focusStyle}`;
 
   return (
@@ -179,27 +189,26 @@ export default function Header() {
           if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
           target.focus(); target.scrollIntoView();
         }}>Skip to main content</a>
-      <header className="sticky top-0 z-50 border-b border-black/[0.08] bg-[#fffdf7]/95 backdrop-blur-lg">
-        <nav ref={navRef} aria-label="Main navigation" className="container relative mx-auto px-4 py-3 sm:px-6 xl:py-4"
-          onKeyDown={handleEscape}
+      <header className="site-header sticky top-0 z-50 border-b border-black/[0.08] bg-[#fffdf7]/95 backdrop-blur-lg">
+        <nav ref={navRef} aria-label="Main navigation" className="page-width relative py-3"
           onBlur={(event) => {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) closeMenus();
           }}>
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
             <Link href="/" className={`flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg sm:gap-3 ${focusStyle}`} aria-label="Canary Foundation home">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/[0.06] bg-[#ffc400]/10">
-                <img src={canaryLogo} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center ">
+                <img src={canaryLogo} alt="" width={36} height={36} className="h-11 w-11 object-contain" />
               </span>
-              <span className="min-w-0">
-                <span className="block truncate text-base font-bold tracking-tight text-[#242722] sm:text-lg">Canary Foundation</span>
-                <span className="hidden text-[10px] font-medium uppercase tracking-[0.15em] text-[#65685e] sm:block">A future found earlier</span>
-              </span>
+              <span className="brand-name">Canary <span>Foundation</span></span>
             </Link>
-            <div className="hidden items-center gap-1 xl:flex">
+            <div className="hidden items-center gap-1 xl:flex desktop-nav">
               <Link href="/" className={`${topLink} ${location === "/" ? "bg-black/[0.04]" : ""}`} aria-current={location === "/" ? "page" : undefined}>Home</Link>
               <Link href="/blog" className={`${topLink} ${pathIsActive(location, "/blog") ? "bg-black/[0.04]" : ""}`} aria-current={location === "/blog" ? "page" : undefined}>News</Link>
               {Object.entries(navigationStructure).map(([name, section]) => {
                 const id = `desktop-${name.toLowerCase().replace(/\s+/g, "-")}`;
+                if (name === "Canary Approach") {
+                  return <Link key={name} href="/approach/overview" className={topLink} aria-current={location === "/approach/overview" ? "page" : undefined}>Approach</Link>;
+                }
                 const isOpen = openDropdown === name;
                 const details = sectionDetails[name as keyof typeof sectionDetails];
                 const Icon = details.icon;
@@ -215,13 +224,13 @@ export default function Header() {
                         event.preventDefault(); setOpenDropdown(name);
                         requestAnimationFrame(() => document.getElementById(id)?.querySelector<HTMLElement>("a")?.focus());
                       }}>
-                      {name}<ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
+                      {name === "Canary Science" ? "Research" : "About"}<ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
                     </button>
                     {isOpen && (
-                      <div id={id} className="absolute left-6 right-6 top-full mt-2 max-h-[75vh] overflow-y-auto rounded-2xl border border-black/10 bg-[#fffdf7] p-5 shadow-[0_20px_60px_-20px_rgba(30,35,25,0.25)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-150">
+                      <div id={id} className="absolute left-6 right-6 top-full mt-2 max-h-[75vh] overflow-y-auto rounded-2xl border border-black/10 bg-white p-5 shadow-[0_20px_60px_-20px_rgba(30,35,25,0.25)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-150">
                         <div className="grid grid-cols-[220px_1fr] gap-6">
-                          <div className="rounded-xl bg-[#f2f0e6] p-5">
-                            <Icon aria-hidden="true" className="mb-5 h-7 w-7 text-[#756000]" strokeWidth={1.5} />
+                          <div className="rounded-xl bg-[#edf5f4] p-5">
+                            <Icon aria-hidden="true" className="mb-5 h-7 w-7 text-[#07576a]" strokeWidth={1.5} />
                             <p className="mb-2 text-lg font-semibold text-[#242722]">{name}</p>
                             <p className="mb-5 text-sm leading-relaxed text-[#626659]">{details.text}</p>
                             <Link href={details.href} onClick={closeMenus} className={`inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-[#242722] ${focusStyle}`}>Explore overview <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link>
@@ -243,39 +252,42 @@ export default function Header() {
               })}
               <Link href="/oral-history" className={topLink} aria-current={location === "/oral-history" ? "page" : undefined}>Oral History</Link>
               <Link href="/contact" className={topLink} aria-current={location === "/contact" ? "page" : undefined}>Contact</Link>
-              <Button asChild className="ml-3 min-h-11 rounded-lg bg-[#ffc400] px-5 font-semibold text-[#242722] shadow-none hover:bg-[#efd000]">
-                <Link href="/donate" onClick={() => trackClick("take_action_header", "cta")}><Heart aria-hidden="true" className="mr-2 h-4 w-4" strokeWidth={1.7} />Take Action</Link>
+              <Button asChild className="ml-3 min-h-11 rounded-full bg-[#ffc400] px-5 font-semibold text-[#242722] shadow-none hover:bg-[#efd000]">
+                <Link href="/donate" onClick={() => trackClick("take_action_header", "cta")}><Heart aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />Donate</Link>
               </Button>
             </div>
-            <button ref={mobileToggleRef} type="button" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-black/10 text-[#242722] hover:bg-black/[0.04] xl:hidden ${focusStyle}`}
+            <Link href="/donate" className="mobile-gift sun-button ml-auto" onClick={() => { trackClick("take_action_mobile", "cta"); closeMenus(); }}>
+              <Heart aria-hidden="true" size={16} /> Donate
+            </Link>
+            <button ref={mobileToggleRef} type="button" className={`menu-toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-black/10 text-[#242722] hover:bg-black/[0.04] xl:hidden ${focusStyle}`}
               aria-label={isMenuOpen ? "Close main menu" : "Open main menu"} aria-expanded={isMenuOpen} aria-controls="mobile-main-menu"
               onClick={() => setIsMenuOpen((open) => !open)}>
               {isMenuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
             </button>
           </div>
           {isMenuOpen && (
-            <div ref={mobileMenuRef} id="mobile-main-menu" className="mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-t border-black/10 pb-3 pt-3 xl:hidden">
+            <div ref={mobileMenuRef} id="mobile-main-menu" className="absolute inset-x-0 top-full bg-white rounded-b-2xl shadow-xl px-3 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-t border-black/10 pb-3 pt-3 xl:hidden">
               <Link href="/" onClick={closeMenus} className={`flex min-h-12 items-center rounded-lg px-3 font-medium text-[#242722] ${focusStyle}`} aria-current={location === "/" ? "page" : undefined}>Home</Link>
               <Link href="/blog" onClick={closeMenus} className={`flex min-h-12 items-center rounded-lg px-3 font-medium text-[#242722] ${focusStyle}`} aria-current={location === "/blog" ? "page" : undefined}>News</Link>
               {Object.entries(navigationStructure).map(([name, section]) => {
                 const id = `mobile-${name.toLowerCase().replace(/\s+/g, "-")}`;
+                if (name === "Canary Approach") {
+                  return <Link key={name} href="/approach/overview" className={topLink + " min-h-14 w-full gap-3 rounded-none border-t border-black/10 font-semibold"} onClick={closeMenus}><Sparkles aria-hidden="true" size={16} className="text-primary" />Approach</Link>;
+                }
                 const isOpen = Boolean(mobileOpenSections[name]);
                 const Icon = sectionDetails[name as keyof typeof sectionDetails].icon;
                 return <div key={name} className="border-t border-black/[0.06]">
                   <button type="button" className={`flex min-h-14 w-full items-center gap-3 rounded-lg px-3 text-left font-semibold text-[#242722] ${focusStyle}`} aria-expanded={isOpen} aria-controls={id}
-                    onClick={() => setMobileOpenSections((sections) => ({ ...sections, [name]: !sections[name] }))}>
-                    <Icon aria-hidden="true" className="h-4 w-4 text-[#756000]" strokeWidth={1.7} />{name}<ChevronDown aria-hidden="true" className={`ml-auto h-4 w-4 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
+                    onClick={() => setMobileOpenSections({ [name]: !isOpen })}>
+                    <Icon aria-hidden="true" className="h-4 w-4 text-[#07576a]" strokeWidth={1.7} />{name === "Canary Science" ? "Research" : "About"}<ChevronDown aria-hidden="true" className={`ml-auto h-4 w-4 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
                   </button>
-                  {isOpen && <div id={id} className="mb-3 rounded-xl bg-[#f2f0e6] p-2"><NavItems items={section.items} location={location} onNavigate={closeMenus} /></div>}
+                  {isOpen && <div id={id} className="mb-3 rounded-xl bg-[#edf5f4] p-2"><NavItems items={section.items} location={location} onNavigate={closeMenus} /></div>}
                 </div>;
               })}
               <div className="grid grid-cols-2 gap-2 border-t border-black/[0.06] pt-2">
                 <Link href="/oral-history" onClick={closeMenus} className={topLink} aria-current={location === "/oral-history" ? "page" : undefined}>Oral History</Link>
                 <Link href="/contact" onClick={closeMenus} className={topLink} aria-current={location === "/contact" ? "page" : undefined}>Contact</Link>
               </div>
-              <Button asChild className="mt-3 min-h-12 w-full rounded-lg bg-[#ffc400] font-semibold text-[#242722] shadow-none hover:bg-[#efd000]">
-                <Link href="/donate" onClick={() => { trackClick("take_action_mobile", "cta"); closeMenus(); }}><Heart aria-hidden="true" className="mr-2 h-4 w-4" />Take Action</Link>
-              </Button>
             </div>
           )}
         </nav>

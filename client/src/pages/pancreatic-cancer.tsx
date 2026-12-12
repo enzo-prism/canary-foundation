@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ProgramSwitcher } from "@/components/program-directory";
 import { ResearchNextSteps } from "@/components/research-next-steps";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -24,6 +25,7 @@ export default function PancreaticCancer() {
             <p className="text-xl text-gray-600 leading-relaxed">
               Developing revolutionary imaging technologies and biomarkers to detect pancreatic cancer at its earliest, most treatable stages
             </p>
+            <ProgramSwitcher current="pancreatic" />
           </div>
         </div>
       </section>
