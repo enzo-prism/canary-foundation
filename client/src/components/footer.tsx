@@ -1,3 +1,4 @@
+import PrismSignature from "./PrismSignature";
 import { Link } from "wouter";
 import canaryLogo from "@assets/Canary Foundation Logo_1752513431783.webp";
 import { ArrowRight, ArrowUpRight, Heart, Youtube } from "lucide-react";
@@ -93,6 +94,7 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} Canary Foundation. All rights reserved.</p>
           <p>Science. Collaboration. Earlier detection.</p>
         </div>
+        <PrismSignature />
       </div>
     </footer>
   );
