@@ -1,7 +1,7 @@
 import { ArrowRight, Dna, ScanLine, Stethoscope, Waves } from "lucide-react";
 import { Link } from "wouter";
 
-const programs = [
+export const programs = [
   { name: "Prostate", slug: "prostate", icon: Stethoscope, detail: "Surveillance and inherited risk" },
   { name: "Ovarian", slug: "ovarian", icon: Dna, detail: "Biomarkers and prevention" },
   { name: "Pancreatic", slug: "pancreatic", icon: Waves, detail: "Imaging and early detection" },

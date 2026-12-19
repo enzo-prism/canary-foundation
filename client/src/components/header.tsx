@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, ChevronDown, Heart, Menu, Microscope, Sparkles, Users, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Headphones, Heart, Menu, Microscope, Sparkles, Users, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import canaryLogo from "@assets/Canary Foundation Logo_1752513431783.webp";
+import { programs } from "@/components/program-directory";
 import { trackClick } from "@/lib/analytics";
 
 interface NavItem {
@@ -54,12 +55,10 @@ const navigationStructure: Record<string, NavSection> = {
           {
             name: "Tumors",
             path: "/science/programs/tumors",
-            subItems: [
-              { name: "Lung", path: "/science/programs/tumors/lung" },
-              { name: "Ovarian", path: "/science/programs/tumors/ovarian" },
-              { name: "Pancreatic", path: "/science/programs/tumors/pancreatic" },
-              { name: "Prostate", path: "/science/programs/tumors/prostate" },
-            ],
+            subItems: programs.map(({ name, slug }) => ({
+              name,
+              path: `/science/programs/tumors/${slug}`,
+            })),
           },
           {
             name: "Clinical Progress",
@@ -98,10 +97,11 @@ function pathIsActive(location: string, path?: string | null) {
 
 const focusStyle = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b38600] focus-visible:ring-offset-2";
 
-function NavItems({ items, location, onNavigate, depth = 0 }: {
+function NavItems({ items, location, onNavigate, mobile = false, depth = 0 }: {
   items: NavItem[];
   location: string;
   onNavigate: () => void;
+  mobile?: boolean;
   depth?: number;
 }) {
   return (
@@ -116,7 +116,7 @@ function NavItems({ items, location, onNavigate, depth = 0 }: {
               {location === item.path && <span aria-hidden="true" className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-[#8a6800]" />}
             </Link>
           )}
-          {item.subItems && <NavItems items={item.subItems} location={location} onNavigate={onNavigate} depth={depth + 1} />}
+          {item.subItems && !(mobile && item.path === "/science/programs/tumors") && <NavItems mobile={mobile} items={item.subItems} location={location} onNavigate={onNavigate} depth={depth + 1} />}
         </li>
       ))}
     </ul>
@@ -132,7 +132,7 @@ const sectionDetails = {
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [mobileOpenSections, setMobileOpenSections] = useState<Record<string, boolean>>({});
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [location] = useLocation();
   const navRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -146,20 +146,37 @@ export default function Header() {
         setIsMenuOpen(false);
       }
     };
-    const breakpoint = window.matchMedia("(min-width: 1080px)");
-    const closeOnResize = () => { setOpenDropdown(null); setIsMenuOpen(false); };
+    const closeHiddenMenu = () => {
+      if (mobileToggleRef.current?.offsetWidth) setOpenDropdown(null);
+      else setIsMenuOpen(false);
+    };
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(closeHiddenMenu) : null;
+    if (mobileToggleRef.current) observer?.observe(mobileToggleRef.current);
     document.addEventListener("pointerdown", closeOutside);
-    breakpoint.addEventListener("change", closeOnResize);
     return () => {
       document.removeEventListener("pointerdown", closeOutside);
-      breakpoint.removeEventListener("change", closeOnResize);
+      observer?.disconnect();
     };
   }, []);
 
   useEffect(() => { setIsMenuOpen(false); setOpenDropdown(null); }, [location]);
   useEffect(() => {
-    if (isMenuOpen) mobileMenuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+    if (isMenuOpen) {
+      mobileMenuRef.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+    } else {
+      setMobileSection(null);
+    }
   }, [isMenuOpen]);
+
+  useEffect(() => {
+    const menu = mobileMenuRef.current;
+    const expanded = menu?.querySelector<HTMLElement>('button[aria-expanded="true"]');
+    if (menu && expanded) {
+      // Keep the active section and its first links visible in landscape.
+      const top = expanded.getBoundingClientRect().top - menu.getBoundingClientRect().top;
+      if (top < 0 || top + 240 > menu.clientHeight) menu.scrollTop += top - 8;
+    }
+  }, [mobileSection]);
 
   const closeMenus = () => { setOpenDropdown(null); setIsMenuOpen(false); };
   // Safari can leave focus on the document after tapping a disclosure.
@@ -195,8 +212,8 @@ export default function Header() {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) closeMenus();
           }}>
           <div className="flex items-center justify-between gap-2">
-            <Link href="/" className={`flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg sm:gap-3 ${focusStyle}`} aria-label="Canary Foundation home">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center ">
+            <Link href="/" onClick={closeMenus} className={`brand-link flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg sm:gap-3 ${focusStyle}`} aria-label="Canary Foundation home">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center">
                 <img src={canaryLogo} alt="" width={36} height={36} className="h-11 w-11 object-contain" />
               </span>
               <span className="brand-name">Canary <span>Foundation</span></span>
@@ -207,7 +224,7 @@ export default function Header() {
               {Object.entries(navigationStructure).map(([name, section]) => {
                 const id = `desktop-${name.toLowerCase().replace(/\s+/g, "-")}`;
                 if (name === "Canary Approach") {
-                  return <Link key={name} href="/approach/overview" className={topLink} aria-current={location === "/approach/overview" ? "page" : undefined}>Approach</Link>;
+                  return <Link key={name} href="/approach/overview" onClick={closeMenus} className={topLink} aria-current={location === "/approach/overview" ? "page" : undefined}>Approach</Link>;
                 }
                 const isOpen = openDropdown === name;
                 const details = sectionDetails[name as keyof typeof sectionDetails];
@@ -227,7 +244,7 @@ export default function Header() {
                       {name === "Canary Science" ? "Research" : "About"}<ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
                     </button>
                     {isOpen && (
-                      <div id={id} className="absolute left-6 right-6 top-full mt-2 max-h-[75vh] overflow-y-auto rounded-2xl border border-black/10 bg-white p-5 shadow-[0_20px_60px_-20px_rgba(30,35,25,0.25)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-150">
+                      <div id={id} className="absolute left-6 right-6 top-full mt-2 max-h-[min(75vh,calc(100vh-6rem))] overflow-y-auto rounded-2xl border border-black/10 bg-white p-5 shadow-[0_20px_60px_-20px_rgba(30,35,25,0.25)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-150">
                         <div className="grid grid-cols-[220px_1fr] gap-6">
                           <div className="rounded-xl bg-[#edf5f4] p-5">
                             <Icon aria-hidden="true" className="mb-5 h-7 w-7 text-[#07576a]" strokeWidth={1.5} />
@@ -259,35 +276,66 @@ export default function Header() {
             <Link href="/donate" className="mobile-gift sun-button ml-auto" onClick={() => { trackClick("take_action_mobile", "cta"); closeMenus(); }}>
               <Heart aria-hidden="true" size={16} /> Donate
             </Link>
-            <button ref={mobileToggleRef} type="button" className={`menu-toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-black/10 text-[#242722] hover:bg-black/[0.04] xl:hidden ${focusStyle}`}
+            <button ref={mobileToggleRef} type="button" className={`menu-toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-black/10 text-[#242722] hover:bg-black/[0.04] ${focusStyle}`}
               aria-label={isMenuOpen ? "Close main menu" : "Open main menu"} aria-expanded={isMenuOpen} aria-controls="mobile-main-menu"
               onClick={() => setIsMenuOpen((open) => !open)}>
               {isMenuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
             </button>
           </div>
           {isMenuOpen && (
-            <div ref={mobileMenuRef} id="mobile-main-menu" className="absolute inset-x-0 top-full bg-white rounded-b-2xl shadow-xl px-3 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain border-t border-black/10 pb-3 pt-3 xl:hidden">
-              <Link href="/" onClick={closeMenus} className={`flex min-h-12 items-center rounded-lg px-3 font-medium text-[#242722] ${focusStyle}`} aria-current={location === "/" ? "page" : undefined}>Home</Link>
-              <Link href="/blog" onClick={closeMenus} className={`flex min-h-12 items-center rounded-lg px-3 font-medium text-[#242722] ${focusStyle}`} aria-current={location === "/blog" ? "page" : undefined}>News</Link>
-              {Object.entries(navigationStructure).map(([name, section]) => {
-                const id = `mobile-${name.toLowerCase().replace(/\s+/g, "-")}`;
-                if (name === "Canary Approach") {
-                  return <Link key={name} href="/approach/overview" className={topLink + " min-h-14 w-full gap-3 rounded-none border-t border-black/10 font-semibold"} onClick={closeMenus}><Sparkles aria-hidden="true" size={16} className="text-primary" />Approach</Link>;
-                }
-                const isOpen = Boolean(mobileOpenSections[name]);
-                const Icon = sectionDetails[name as keyof typeof sectionDetails].icon;
-                return <div key={name} className="border-t border-black/[0.06]">
-                  <button type="button" className={`flex min-h-14 w-full items-center gap-3 rounded-lg px-3 text-left font-semibold text-[#242722] ${focusStyle}`} aria-expanded={isOpen} aria-controls={id}
-                    onClick={() => setMobileOpenSections({ [name]: !isOpen })}>
-                    <Icon aria-hidden="true" className="h-4 w-4 text-[#07576a]" strokeWidth={1.7} />{name === "Canary Science" ? "Research" : "About"}<ChevronDown aria-hidden="true" className={`ml-auto h-4 w-4 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && <div id={id} className="mb-3 rounded-xl bg-[#edf5f4] p-2"><NavItems items={section.items} location={location} onNavigate={closeMenus} /></div>}
-                </div>;
-              })}
-              <div className="grid grid-cols-2 gap-2 border-t border-black/[0.06] pt-2">
-                <Link href="/oral-history" onClick={closeMenus} className={topLink} aria-current={location === "/oral-history" ? "page" : undefined}>Oral History</Link>
+            <div className="menu-backdrop" aria-hidden="true" onClick={() => {
+              closeMenus();
+              mobileToggleRef.current?.focus({ preventScroll: true });
+            }} />
+          )}
+          {isMenuOpen && (
+            <div ref={mobileMenuRef} id="mobile-main-menu">
+              <div className="menu-shortcuts">
+                <Link href="/" onClick={closeMenus} className={topLink} aria-current={location === "/" ? "page" : undefined}>Home</Link>
+                <Link href="/blog" onClick={closeMenus} className={topLink} aria-current={location === "/blog" ? "page" : undefined}>News</Link>
                 <Link href="/contact" onClick={closeMenus} className={topLink} aria-current={location === "/contact" ? "page" : undefined}>Contact</Link>
               </div>
+              {["Canary Science", "About Canary"].map(name => {
+                const id = `mobile-${name.toLowerCase().replace(/\s+/g, "-")}`;
+                const science = name === "Canary Science";
+                const isOpen = mobileSection === name;
+                const Icon = science ? Microscope : Users;
+                const items = navigationStructure[name].items;
+                return (
+                  <div key={name} className="menu-section">
+                    <button type="button" className={`menu-row ${focusStyle}`} aria-expanded={isOpen} aria-controls={id}
+                      onClick={() => setMobileSection(isOpen ? null : name)}>
+                      <Icon aria-hidden="true" size={19} />{science ? "Research" : "About"}
+                      <ChevronDown aria-hidden="true" size={17} className={`ml-auto ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {isOpen && (
+                      <div id={id} className="mb-2 rounded-xl bg-[#edf5f4] p-2">
+                        {science && (
+                          <div className="menu-programs">
+                            {programs.map(({ slug, name, icon: ProgramIcon }) => {
+                              const href = `/science/programs/tumors/${slug}`;
+                              return (
+                                <Link key={slug} href={href} onClick={closeMenus} className={focusStyle}
+                                  aria-current={location === href ? "page" : undefined}>
+                                  <ProgramIcon size={17} aria-hidden="true" />{name}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                        <NavItems items={items} location={location} onNavigate={closeMenus} mobile />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <Link href="/approach/overview" className={`menu-row ${focusStyle}`} onClick={closeMenus}
+                aria-current={location === "/approach/overview" ? "page" : undefined}>
+                <Sparkles aria-hidden="true" size={19} />Approach<ArrowUpRight aria-hidden="true" size={17} className="ml-auto" />
+              </Link>
+              <Link href="/oral-history" onClick={closeMenus} className={`menu-row ${focusStyle}`} aria-current={location === "/oral-history" ? "page" : undefined}>
+                <Headphones aria-hidden="true" size={19} />Oral History<ArrowUpRight aria-hidden="true" size={17} className="ml-auto" />
+              </Link>
             </div>
           )}
         </nav>

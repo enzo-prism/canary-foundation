@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Pause, Play, GraduationCap, Droplets, ArrowRight, Star, Users, Heart, Microscope, HandHeart, Users2, Shield, TrendingUp, Award, Stethoscope, Target } from "lucide-react";
@@ -17,6 +18,8 @@ export function HomeMiddle({
   isCarouselPlaying,
   setIsCarouselPlaying,
 }: HomeInteractiveProps) {
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
   return (
     <>
       <div className="page-width">
@@ -332,6 +335,21 @@ export function HomeMiddle({
               <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
                 <div className="relative">
                   <div
+                    onTouchStart={({ touches }) => {
+                      swipeStart.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+                    }}
+                    onTouchCancel={() => { swipeStart.current = null; }}
+                    onTouchEnd={({ changedTouches }) => {
+                      const start = swipeStart.current;
+                      swipeStart.current = null;
+                      if (!start) return;
+                      const dx = changedTouches[0].clientX - start.x;
+                      const dy = changedTouches[0].clientY - start.y;
+                      if (Math.abs(dx) > Math.max(44, 2 * Math.abs(dy))) {
+                        if (dx < 0) nextSlide();
+                        else prevSlide();
+                      }
+                    }}
                     className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                   >
@@ -388,7 +406,7 @@ export function HomeMiddle({
                 </div>
               </div>
 
-              <div className="mt-6 flex justify-center gap-2">
+              <div className="mt-2 flex justify-center">
                 {heroImages.map((image, index) => (
                   <button
                     key={image.title}
@@ -396,7 +414,7 @@ export function HomeMiddle({
                       setIsCarouselPlaying(false);
                       setCurrentSlide(index);
                     }}
-                    className={`h-6 w-6 rounded-full border-[7px] border-[#f8f7f2] transition-colors ${
+                    className={`h-11 w-11 rounded-full border-[17px] border-[#f8f7f2] transition-colors ${
                       index === currentSlide ? "bg-stone-900" : "bg-gray-300 hover:bg-gray-400"
                     }`}
                     aria-label={`View ${image.title}`}
@@ -406,13 +424,13 @@ export function HomeMiddle({
               </div>
 
               {/* Photo count indicator */}
-              <div className="text-center mt-4">
+              <div className="text-center">
                 <span className="text-sm text-gray-500">
                   {currentSlide + 1} of {heroImages.length}
                 </span>
                 <button
                   type="button"
-                  className="ml-4 inline-flex items-center gap-1 rounded-md px-2 py-1 text-sm font-semibold text-stone-600 hover:bg-primary/10"
+                  className="ml-4 inline-flex min-h-11 items-center gap-1 rounded-md px-2 py-1 text-sm font-semibold text-stone-600 hover:bg-primary/10"
                   aria-label={isCarouselPlaying ? "Pause photo gallery" : "Play photo gallery"}
                   onClick={() => setIsCarouselPlaying((isPlaying) => !isPlaying)}
                 >

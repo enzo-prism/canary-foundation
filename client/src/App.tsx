@@ -3,7 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Suspense, lazy, useEffect, useRef } from "react";
+import { Component, type ReactNode, Suspense, lazy, useEffect, useRef } from "react";
 import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { normalizeRoutePath, PAGE_JSONLD_ELEMENT_ID } from "@shared/seo";
@@ -150,6 +150,30 @@ function setRobotsDirective(isKnownRoute: boolean) {
   setMetaTag("name", "robots", "noindex, nofollow");
 }
 
+// A stale asset or lost connection should never leave a visitor on a blank page.
+class RouteErrorBoundary extends Component<{ children: ReactNode }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <main className="page-width py-20">
+        <p className="eyebrow mb-5">Canary Foundation</p>
+        <h1 className="text-dark">This page couldn’t load.</h1>
+        <p role="alert" className="mt-4 text-slate-600">Check your connection and try again.</p>
+        <div className="mt-7 flex flex-wrap gap-5">
+          <button className="sun-button" type="button" onClick={() => window.location.reload()}>Try again</button>
+          <a className="more-link" href="/">Go to homepage</a>
+        </div>
+      </main>
+    );
+  }
+}
+
 function RouteLoadingFallback() {
   return (
     <div className="min-h-screen bg-[#fcfbf7]" role="status" aria-live="polite" aria-busy="true">
@@ -224,12 +248,18 @@ function Router() {
       setCanonicalUrl(canonicalUrl);
       setRobotsDirective(isKnownRoute);
       upsertJsonLd(jsonLd);
+    }, (error) => {
+      // The route itself is usable if only the optional metadata chunk failed.
+      if (!cancelled) {
+        document.title = document.querySelector("main h1")?.textContent || "Canary Foundation";
+        console.warn("Could not update page metadata", error);
+      }
     });
     return () => { cancelled = true; };
   }, [location]);
 
   return (
-    <>
+    <RouteErrorBoundary key={location}>
       <Suspense fallback={<RouteLoadingFallback />}>
       <Switch>
         <Route path="/" component={Home} />
@@ -323,7 +353,7 @@ function Router() {
         <Route component={NotFound} />
       </Switch>
       </Suspense>
-    </>
+    </RouteErrorBoundary>
   );
 }
 

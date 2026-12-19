@@ -1,39 +1,49 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Calendar, X, ArrowRight, Search } from 'lucide-react';
-import { Link } from 'wouter';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import { trackClick } from '@/lib/analytics';
-import { blogPosts } from '@/data/blog-posts';
-import { getPostDateMeta, getPostSortTimestamp } from '@/lib/blog-post-utils';
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Search, X } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+import { trackClick } from "@/lib/analytics";
+import { blogPosts } from "@/data/blog-posts";
+import { getPostDateMeta, getPostSortTimestamp } from "@/lib/blog-post-utils";
 
-// Categories for filtering
 const categories = ["All", ...Array.from(new Set(blogPosts.map(post => post.category))).sort()];
+const postsByNewest = [...blogPosts].sort((a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a));
 
 export default function Blog() {
-  const postsByNewest = useMemo(
-    () =>
-      [...blogPosts].sort(
-        (a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a),
-      ),
-    [],
-  );
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-  
+  const searchInput = useRef<HTMLInputElement>(null);
+
+  // Keep searches out of URLs and analytics. Restore the list on browser Back.
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const saved = window.history.state?.news;
+    if (!saved || typeof saved.search !== "string" || !categories.includes(saved.category)) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    setSearch(saved.search);
+    setSelectedCategory(saved.category);
+    const frame = requestAnimationFrame(() => {
+      const result = document.getElementById(`blog-post-${saved.id}`);
+      result?.focus({ preventScroll: true });
+      result?.scrollIntoView({ block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Track category filtering interactions.
-  useEffect(() => {
-    if (selectedCategory !== "All") {
-      trackClick(`blog_category_${selectedCategory}`, 'blog_navigation');
+  function chooseCategory(category: string) {
+    setSelectedCategory(category);
+    if (category !== "All" && category !== selectedCategory) {
+      trackClick(`blog_category_${category}`, "blog_navigation");
     }
-  }, [selectedCategory]);
+  }
+
+  function clearSearch() {
+    setSearch("");
+    searchInput.current?.focus();
+  }
 
   const query = search.trim().toLowerCase();
   const filteredPosts = postsByNewest.filter(post =>
@@ -42,120 +52,88 @@ export default function Blog() {
   );
 
   return (
-    <div className="min-h-screen bg-light">
+    <div className="min-h-screen bg-white">
       <Header />
       <main id="main-content" tabIndex={-1}>
-      <section className="bg-white py-12 md:py-16">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto" id="blog-header">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-dark mb-6 animate-slideUp">
-              Canary Foundation <span className="text-primary animate-text-glow">News</span>
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed animate-fadeIn animate-stagger-1">
+        <section className="news-intro">
+          <div className="page-width">
+            <p className="eyebrow mb-4">Canary Foundation</p>
+            <h1 className="text-dark">News</h1>
+            <p className="mt-3 text-slate-600">
               Explore research updates, conference reports and announcements from Canary Foundation.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Search and Filter */}
-      <section className="py-7 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="mb-5 flex items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 focus-within:ring-2 focus-within:ring-slate-700">
-              <Search aria-hidden="true" size={20} />
-              <input aria-label="Search news" type="search" placeholder="Search news by topic or author" value={search}
-                onChange={event => setSearch(event.target.value)} className="h-12 min-w-0 flex-1 outline-none" />
-              {search && <button aria-label="Clear search" type="button" className="p-3" onClick={() => setSearch("")}><X size={18} /></button>}
+        </section>
+        <section className="page-width pb-16" aria-label="News archive">
+          <div className="news-tools">
+            <div className="flex min-w-0 items-center gap-3 rounded-xl border border-input bg-white pl-4 pr-1 focus-within:ring-2 focus-within:ring-slate-700">
+              <Search aria-hidden="true" size={19} />
+              <input ref={searchInput} aria-label="Search news" type="search" placeholder="Search by topic or author"
+                value={search} onChange={event => setSearch(event.target.value)}
+                className="h-12 min-w-0 flex-1 outline-none placeholder:text-slate-500" />
+              {search && (
+                <button aria-label="Clear search" type="button" className="grid h-11 w-11 place-items-center rounded-lg" onClick={clearSearch}>
+                  <X size={18} aria-hidden="true" />
+                </button>
+              )}
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Filter by category" id="category-filter">
+            <select aria-label="Filter by category" className="min-h-11 min-w-0 rounded-xl border border-input bg-white px-3 lg:hidden"
+              value={selectedCategory} onChange={event => chooseCategory(event.target.value)}>
               {categories.map(category => (
-                <Button
-                  key={category}
-                  aria-pressed={selectedCategory === category}
-                  variant={selectedCategory === category ? "default" : "outline"}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-2 sm:px-5 ${selectedCategory === category ? "bg-primary text-dark" : ""}`}
-                >
+                <option key={category} value={category}>{category === "All" ? "All categories" : category}</option>
+              ))}
+            </select>
+            <div className="hidden flex-wrap gap-1 lg:flex" role="group" aria-label="Filter by category" id="category-filter">
+              {categories.map(category => (
+                <Button key={category} aria-pressed={selectedCategory === category}
+                  variant={selectedCategory === category ? "default" : "ghost"}
+                  onClick={() => chooseCategory(category)} className="px-3">
                   {category}
                 </Button>
               ))}
             </div>
+            <p role="status" className="text-sm font-medium text-slate-600">
+              {filteredPosts.length} {filteredPosts.length === 1 ? "article" : "articles"}
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* Blog Posts Grid */}
-      <section className="py-8 bg-light">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <p role="status" className="mb-5 text-sm font-semibold">{filteredPosts.length} {filteredPosts.length === 1 ? "article" : "articles"}</p>
-            {filteredPosts.length > 0 ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredPosts.map((post) => {
-                  const dateMeta = getPostDateMeta(post);
-                  return (
-                  <Card 
-                    key={post.id} 
-                    className="relative flex bg-white news-result"
-                    id={`blog-post-${post.id}`}
-                  >
-                    <CardContent className="flex flex-col p-6">
-                      <div className="flex items-center gap-2 mb-4 flex-wrap">
-                        <Badge variant="outline" className="animate-shimmer">
-                          {post.category}
-                        </Badge>
-                        {post.featured && (
-                          <Badge className="bg-primary text-dark">Featured</Badge>
-                        )}
-                        <span className="text-sm text-gray-500">{post.readTime}</span>
-                      </div>
-                      
-                      <h2 className="text-xl font-semibold text-dark mb-3 leading-tight">
-                        {post.title}
-                      </h2>
-                      
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {post.excerpt}
-                      </p>
-
-                      <div className="space-y-2 mb-3">
-                        <div className="flex items-center gap-2 text-sm text-gray-500">
-                          <Calendar className="w-4 h-4" />
-                          <span>{`${dateMeta.primaryLabel}: ${dateMeta.primaryDate}`}</span>
-                        </div>
-                        {dateMeta.secondaryLabel && dateMeta.secondaryDate && (
-                          <div className="flex items-center gap-2 text-sm text-gray-500">
-                            <Calendar className="w-4 h-4" />
-                            <span>{`${dateMeta.secondaryLabel}: ${dateMeta.secondaryDate}`}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      <Link href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`} className="more-link mt-auto after:absolute after:inset-0"
-                        onClick={() => trackClick(`blog_post_${post.id}`, "blog_engagement")}>
-                        Read article <ArrowRight aria-hidden="true" size={17} />
-                      </Link>
-                    </CardContent>
-                  </Card>
-                );
-                })}
-              </div>
-            ) : (
-              <div className="text-center py-12" id="no-results">
-                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-8 h-8 text-gray-400" />
+          {filteredPosts.map(post => {
+            const date = getPostDateMeta(post);
+            return (
+              <Link key={post.id} id={`blog-post-${post.id}`} className="news-result" href={`/blog/${post.slug}`}
+                aria-label={`Read ${post.title}`}
+                onClick={() => {
+                  const news = { id: post.id, category: selectedCategory, search };
+                  try {
+                    window.history.replaceState({ ...window.history.state, news }, "");
+                  } catch {
+                    // History may be restricted. The article link still works.
+                  }
+                  trackClick(`blog_post_${post.id}`, "blog_engagement");
+                }}>
+                <div className="news-meta">
+                  <span className="font-semibold text-primary">{post.category}</span>
+                  <span>{date.primaryDate}</span>
+                  {date.secondaryLabel && <span>{date.secondaryLabel} {date.secondaryDate}</span>}
+                  <span>{post.readTime}</span>
+                  {post.featured && <span className="font-semibold text-primary">Featured</span>}
                 </div>
-                <h2 className="text-xl font-semibold text-dark mb-2">No articles found</h2>
-                <p className="text-gray-600">Try another search or category.</p>
-                <Button className="mt-5" onClick={() => { setSelectedCategory("All"); setSearch(""); }}>Show all articles</Button>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+                <div>
+                  <h2>{post.title}</h2>
+                  <p className="mt-3 leading-relaxed text-slate-600">{post.excerpt}</p>
+                </div>
+                <ArrowRight size={20} aria-hidden="true" />
+              </Link>
+            );
+          })}
+          {!filteredPosts.length && (
+            <div className="border-t py-12 text-center" id="no-results">
+              <h2 className="mb-2 text-xl font-semibold">No articles found</h2>
+              <p className="text-gray-600">Try another search or category.</p>
+              <Button className="mt-5" onClick={() => { setSelectedCategory("All"); clearSearch(); }}>Show all articles</Button>
+            </div>
+          )}
+        </section>
       </main>
-
       <Footer />
     </div>
   );

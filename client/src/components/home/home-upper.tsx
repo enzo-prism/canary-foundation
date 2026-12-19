@@ -17,11 +17,11 @@ export function HomeUpper() {
       <section id="home" className="canary-hero">
         <div className="hero-field" aria-hidden="true">
           <img alt="" src={cell} srcSet={smallCell + " 768w, " + cell + " 1536w"}
-            sizes="(max-width: 760px) 100vw, 66vw" width="1536" height="1024" />
+            sizes="(max-width: 659px) 94vw, (min-width: 1700px) 1100px, 66vw" width="1536" height="1024" />
         </div>
         <div className="page-width">
           <div className="hero-copy">
-            <p className="eyebrow">Early detection research since 2004</p>
+            <p className="eyebrow">Early detection since 2004</p>
             <h1>Finding cancer <em>earlier.</em></h1>
             <p className="hero-deck">
               Canary Foundation funds research into biomarkers and imaging technologies to help scientists detect cancer at its earliest stages.
@@ -39,7 +39,7 @@ export function HomeUpper() {
         <div className="page-width">
           <div className="section-row">
             <h2>Research programs</h2>
-            <Link href="/science/programs/team-updates" className="more-link">Team reports <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link href="/science/programs/team-updates" className="more-link" aria-label="Team reports"><span><span className="report-prefix">Team </span>reports</span> <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <ProgramDirectory />
         </div>

@@ -44,19 +44,19 @@ export default function Footer() {
   return (
     <footer className="bg-[#061e2a] text-[#fffdf7]">
       <div className="page-width">
-        <div className="flex flex-col gap-7 border-b border-white/15 py-12 md:flex-row md:items-center md:justify-between md:py-16">
+        <div className="flex flex-col gap-5 border-b border-white/15 py-8 sm:py-12 md:flex-row md:items-center md:justify-between md:py-16">
           <div className="max-w-2xl">
             <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#ffc400]">
               <Heart aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />Together, we move research forward
             </p>
             <h2 className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Help scientists find cancer earlier.</h2>
           </div>
-          <Link href="/donate" className={`group inline-flex min-h-12 w-fit shrink-0 items-center justify-between gap-8 rounded-full bg-[#ffc400] px-6 py-4 font-semibold text-[#061e2a] transition-colors hover:bg-[#ffda47] motion-reduce:transition-none ${focusStyle}`}>
+          <Link href="/donate" className={`group inline-flex min-h-12 w-fit max-w-full shrink-0 items-center justify-between gap-8 rounded-full bg-[#ffc400] px-6 py-4 font-semibold text-[#061e2a] transition-colors hover:bg-[#ffda47] motion-reduce:transition-none ${focusStyle}`}>
             Support the research<ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" />
           </Link>
         </div>
 
-        <div className="grid gap-12 py-12 lg:grid-cols-[1.1fr_2fr] lg:gap-20 lg:py-16">
+        <div className="grid gap-8 py-8 sm:gap-12 sm:py-12 lg:grid-cols-[1.1fr_2fr] lg:gap-20 lg:py-16">
           <div className="max-w-sm">
             <Link href="/" aria-label="Canary Foundation home" className={`mb-5 flex min-h-11 w-fit items-center gap-3 rounded-lg ${focusStyle}`}>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fffdf7]">
@@ -73,11 +73,11 @@ export default function Footer() {
               <Youtube aria-hidden="true" className="h-4 w-4" />Watch on YouTube<ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </a>
           </div>
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6">
             {footerGroups.map((group) => (
-              <div key={group.heading}>
-                <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#fffdf7]">{group.heading}</h3>
-                <ul>
+              <div key={group.heading} className="last:col-span-2 sm:last:col-span-1">
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#fffdf7]">{group.heading}</h3>
+                <ul className={group === footerGroups.at(-1) ? "grid grid-cols-2 gap-x-4 sm:block" : undefined}>
                   {group.links.map(([label, href]) => (
                     <li key={href}>
                       <Link href={href} className={`inline-flex min-h-11 items-center rounded-sm py-2 text-sm leading-snug text-[#c7d8dc] transition-colors hover:text-[#ffc400] motion-reduce:transition-none ${focusStyle}`}>
