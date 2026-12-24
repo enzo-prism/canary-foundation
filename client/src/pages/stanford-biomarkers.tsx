@@ -13,6 +13,7 @@ export default function StanfordBiomarkers() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <main id="main-content" tabIndex={-1}>
       
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/10 to-white py-16 md:py-24">
@@ -126,7 +127,7 @@ export default function StanfordBiomarkers() {
               <h3 className="text-2xl font-semibold text-dark mb-6">Biomarker Discovery Successes</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2008</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2008</div>
                   <div>
                     <h4 className="font-semibold text-dark">HE4 Validation</h4>
                     <p className="text-gray-600">Validated HE4 biomarker for ovarian cancer, now used clinically worldwide</p>
@@ -134,7 +135,7 @@ export default function StanfordBiomarkers() {
                 </div>
                 
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2011</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2011</div>
                   <div>
                     <h4 className="font-semibold text-dark">Gene Fusion Discovery</h4>
                     <p className="text-gray-600">Discovered ovarian cancer gene fusion advancing molecular understanding</p>
@@ -142,7 +143,7 @@ export default function StanfordBiomarkers() {
                 </div>
                 
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2017</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2017</div>
                   <div>
                     <h4 className="font-semibold text-dark">Lung Cancer Biomarker</h4>
                     <p className="text-gray-600">Discovered biomarker attracting significant industry licensing interest</p>
@@ -150,7 +151,7 @@ export default function StanfordBiomarkers() {
                 </div>
                 
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2024</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2024</div>
                   <div>
                     <h4 className="font-semibold text-dark">Multi-Cancer Panel</h4>
                     <p className="text-gray-600">Developing panel detecting 5+ cancer types from single blood draw</p>
@@ -256,6 +257,7 @@ export default function StanfordBiomarkers() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

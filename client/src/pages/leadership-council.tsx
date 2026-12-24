@@ -45,7 +45,7 @@ export default function LeadershipCouncil() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Bill Bowes</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Bill Bowes</h2>
                     <p className="text-lg font-semibold text-primary mb-6">Founding Partner, US Venture Partners</p>
                     <p className="text-gray-600 leading-relaxed mb-6">
                       Canary honors the contributions of the late Bill Bowes in furthering our mission, and we appreciate his leadership from 2007-2016.
@@ -59,7 +59,7 @@ export default function LeadershipCouncil() {
                 {/* Don Listwin - Founder */}
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                   <div className="order-2 md:order-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Don Listwin</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Don Listwin</h2>
                     <p className="text-lg font-semibold text-primary mb-6">{DON_LISTWIN_TITLE}</p>
                     <p className="text-gray-600 leading-relaxed mb-6">
                       Don was determined to launch a radical new assault on cancer. His target? The early cancer detection field.
@@ -183,7 +183,7 @@ export default function LeadershipCouncil() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Frank Quattrone</h3>
+                  <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Frank Quattrone</h2>
                   <p className="text-lg font-semibold text-primary mb-6">CEO, Qatalyst Group and Denise Foderaro Quattrone</p>
                   <p className="text-gray-600 leading-relaxed mb-6">
                     In 2006, long before the accuracy of PSA testing for prostate cancer was questioned along with issues of the over-treatment through radical procedure, Frank Quattrone and Denise Foderaro heard members of our Prostate Cancer Team talk about a fledgling idea.

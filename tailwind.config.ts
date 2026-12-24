@@ -1,5 +1,15 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Tailwind can only build opacity utilities (`bg-muted/50`) from colors that
+ * accept an alpha value. A bare `var(--token)` silently produces no CSS at all.
+ */
+const token = (name: string) =>
+  (({ opacityValue }: { opacityValue?: string | number }) =>
+    opacityValue === undefined || String(opacityValue).startsWith("var(")
+      ? `var(--${name})`
+      : `color-mix(in srgb, var(--${name}) calc(${opacityValue} * 100%), transparent)`) as unknown as string;
+
 export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
@@ -11,39 +21,43 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: token("background"),
+        foreground: token("foreground"),
         card: {
-          DEFAULT: "var(--card)",
-          foreground: "var(--card-foreground)",
+          DEFAULT: token("card"),
+          foreground: token("card-foreground"),
         },
         popover: {
-          DEFAULT: "var(--popover)",
-          foreground: "var(--popover-foreground)",
+          DEFAULT: token("popover"),
+          foreground: token("popover-foreground"),
         },
         primary: {
-          DEFAULT: "var(--primary)",
-          foreground: "var(--primary-foreground)",
+          // RGB channels keep brand tints working in browsers without color-mix().
+          DEFAULT: "rgb(var(--primary-rgb) / <alpha-value>)",
+          dark: "var(--primary-dark)",
+          foreground: token("primary-foreground"),
         },
         secondary: {
-          DEFAULT: "var(--secondary)",
-          foreground: "var(--secondary-foreground)",
+          DEFAULT: token("secondary"),
+          foreground: token("secondary-foreground"),
         },
         muted: {
-          DEFAULT: "var(--muted)",
-          foreground: "var(--muted-foreground)",
+          DEFAULT: token("muted"),
+          foreground: token("muted-foreground"),
         },
         accent: {
-          DEFAULT: "var(--accent)",
-          foreground: "var(--accent-foreground)",
+          DEFAULT: token("accent"),
+          foreground: token("accent-foreground"),
         },
         destructive: {
-          DEFAULT: "var(--destructive)",
-          foreground: "var(--destructive-foreground)",
+          DEFAULT: token("destructive"),
+          foreground: token("destructive-foreground"),
         },
-        border: "var(--border)",
-        input: "var(--input)",
-        ring: "var(--ring)",
+        light: token("light"),
+        dark: token("dark"),
+        border: token("border"),
+        input: token("input"),
+        ring: token("ring"),
         chart: {
           "1": "var(--chart-1)",
           "2": "var(--chart-2)",
@@ -62,6 +76,17 @@ export default {
           ring: "var(--sidebar-ring)",
         },
       },
+      // Canary yellow is for surfaces; text uses the accessible brand teal.
+      textColor: {
+        primary: {
+          DEFAULT: "var(--primary-text)",
+          dark: "var(--primary-text)",
+          foreground: "var(--primary-foreground)",
+        },
+      },
+      // `font-serif` must match the display face used by the other headings.
+      fontFamily: { serif: "var(--display)" },
+      ringColor: { primary: "var(--primary-text)" },
       keyframes: {
         "accordion-down": {
           from: {

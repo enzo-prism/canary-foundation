@@ -35,7 +35,7 @@ export function ResearchAnswers() {
             </p>
           </details>
         </div>
-        <div className="mt-8 text-center"><Link href="/contact" className={linkClassName}>Contact Canary Foundation</Link></div>
+        <div className="mt-8 text-center"><Link href="/contact" className={`${linkClassName} inline-flex min-h-11 items-center`}>Contact Canary Foundation</Link></div>
       </div>
     </section>
   );

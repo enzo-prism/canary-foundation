@@ -14,6 +14,7 @@ export default function StanfordOverview() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <main id="main-content" tabIndex={-1}>
       
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/10 to-white py-16 md:py-24">
@@ -88,7 +89,7 @@ export default function StanfordOverview() {
                     </p>
                     <Link 
                       href="/science/centers/stanford/for-scientists"
-                      className="text-primary hover:text-primary-dark font-semibold flex items-center"
+                      className="text-primary hover:text-primary-dark font-semibold inline-flex min-h-11 items-center"
                     >
                       Explore Opportunities <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -106,7 +107,7 @@ export default function StanfordOverview() {
                     </p>
                     <Link 
                       href="/science/centers/stanford/biomarkers"
-                      className="text-primary hover:text-primary-dark font-semibold flex items-center"
+                      className="text-primary hover:text-primary-dark font-semibold inline-flex min-h-11 items-center"
                     >
                       Learn More <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -124,7 +125,7 @@ export default function StanfordOverview() {
                     </p>
                     <Link 
                       href="/science/centers/stanford/imaging"
-                      className="text-primary hover:text-primary-dark font-semibold flex items-center"
+                      className="text-primary hover:text-primary-dark font-semibold inline-flex min-h-11 items-center"
                     >
                       Discover More <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -255,26 +256,26 @@ export default function StanfordOverview() {
               <h3 className="text-2xl font-semibold text-dark mb-6 text-center">Center Impact</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <Card className="bg-white">
-                  <CardContent className="p-6 text-center">
-                    <div className="text-3xl font-bold text-primary mb-2">2009</div>
+                  <CardContent className="px-2 py-5 text-center sm:p-6">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">2009</div>
                     <div className="text-gray-600 text-sm">Founded</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white">
-                  <CardContent className="p-6 text-center">
-                    <div className="text-3xl font-bold text-primary mb-2">$10M</div>
+                  <CardContent className="px-2 py-5 text-center sm:p-6">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">$10M</div>
                     <div className="text-gray-600 text-sm">Initial Investment</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white">
-                  <CardContent className="p-6 text-center">
-                    <div className="text-3xl font-bold text-primary mb-2">100+</div>
+                  <CardContent className="px-2 py-5 text-center sm:p-6">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">100+</div>
                     <div className="text-gray-600 text-sm">Researchers</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white">
-                  <CardContent className="p-6 text-center">
-                    <div className="text-3xl font-bold text-primary mb-2">10,000+</div>
+                  <CardContent className="px-2 py-5 text-center sm:p-6">
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">10,000+</div>
                     <div className="text-gray-600 text-sm">Lives Impacted</div>
                   </CardContent>
                 </Card>
@@ -287,7 +288,7 @@ export default function StanfordOverview() {
               <p className="text-gray-600 mb-6">
                 Help us continue Dr. Gambhir's legacy and advance breakthrough research in early cancer detection at Stanford.
               </p>
-              <div className="flex justify-center space-x-4">
+              <div className="flex flex-wrap justify-center gap-3">
                 <Button 
                   className="bg-primary text-white hover:bg-primary-dark"
                   onClick={() => window.open('https://donorbox.org/canary-campaign', '_blank')}
@@ -307,6 +308,7 @@ export default function StanfordOverview() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

@@ -1,3 +1,4 @@
+import { keepHyphenated } from "@/lib/keep-hyphenated";
 import { ArrowRight, CalendarDays, CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
 import type { PublishedTeamUpdate } from "@/data/team-updates";
@@ -26,7 +27,7 @@ export function TeamUpdateCard({ update }: TeamUpdateCardProps) {
           {update.teamName}
         </p>
         <h2 className="mb-4 text-2xl font-bold leading-tight text-slate-950 sm:text-3xl">
-          {update.title}
+          {keepHyphenated(update.title)}
         </h2>
         <p className="mb-7 flex-1 text-base leading-7 text-slate-700">
           {update.summary}

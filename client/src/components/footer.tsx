@@ -38,7 +38,7 @@ const footerGroups = [
   },
 ];
 
-const focusStyle = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] focus-visible:ring-offset-4 focus-visible:ring-offset-[#061e2a]";
+const focusStyle = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd138] focus-visible:ring-offset-4 focus-visible:ring-offset-[#061e2a]";
 
 export default function Footer() {
   return (
@@ -46,12 +46,12 @@ export default function Footer() {
       <div className="page-width">
         <div className="flex flex-col gap-5 border-b border-white/15 py-8 sm:py-12 md:flex-row md:items-center md:justify-between md:py-16">
           <div className="max-w-2xl">
-            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#ffc400]">
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#ffd138]">
               <Heart aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />Together, we move research forward
             </p>
             <h2 className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Help scientists find cancer earlier.</h2>
           </div>
-          <Link href="/donate" className={`group inline-flex min-h-12 w-fit max-w-full shrink-0 items-center justify-between gap-8 rounded-full bg-[#ffc400] px-6 py-4 font-semibold text-[#061e2a] transition-colors hover:bg-[#ffda47] motion-reduce:transition-none ${focusStyle}`}>
+          <Link href="/donate" className={`group inline-flex min-h-12 w-fit max-w-full shrink-0 items-center justify-between gap-8 rounded-full bg-primary px-6 py-4 font-semibold text-[#061e2a] transition-colors hover:bg-primary-dark motion-reduce:transition-none ${focusStyle}`}>
             Support the research<ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" />
           </Link>
         </div>
@@ -69,7 +69,7 @@ export default function Footer() {
             </p>
             <a href="https://www.youtube.com/@canaryfoundation/videos" target="_blank" rel="noopener noreferrer"
               className={`inline-flex min-h-11 items-center gap-2.5 rounded-lg border border-white/20 px-4 text-sm text-[#e0e3da] transition-colors hover:border-white/50 hover:bg-white/5 motion-reduce:transition-none ${focusStyle}`}
-              aria-label="Visit Canary Foundation YouTube Channel (opens in a new tab)">
+              aria-label="Watch on YouTube (opens in a new tab)">
               <Youtube aria-hidden="true" className="h-4 w-4" />Watch on YouTube<ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -80,7 +80,7 @@ export default function Footer() {
                 <ul className={group === footerGroups.at(-1) ? "grid grid-cols-2 gap-x-4 sm:block" : undefined}>
                   {group.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className={`inline-flex min-h-11 items-center rounded-sm py-2 text-sm leading-snug text-[#c7d8dc] transition-colors hover:text-[#ffc400] motion-reduce:transition-none ${focusStyle}`}>
+                      <Link href={href} className={`inline-flex min-h-11 items-center rounded-sm py-2 text-sm leading-snug text-[#c7d8dc] transition-colors hover:text-[#ffd138] motion-reduce:transition-none ${focusStyle}`}>
                         {label}
                       </Link>
                     </li>

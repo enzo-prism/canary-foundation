@@ -130,7 +130,7 @@ export default function Contact() {
                       <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Email</h3>
                       <a
                         href="mailto:info@canaryfoundation.org"
-                        className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+                        className="inline-block py-2.5 [overflow-wrap:anywhere] font-medium text-primary underline underline-offset-4"
                       >
                         info@canaryfoundation.org
                       </a>

@@ -1,3 +1,4 @@
+import { keepHyphenated } from "@/lib/keep-hyphenated";
 import {
   ArrowLeft,
   ArrowRight,
@@ -62,7 +63,7 @@ export function PublishedTeamUpdateReport({
           </div>
 
           <h1 className="max-w-4xl text-4xl font-bold leading-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            {update.title}
+            {keepHyphenated(update.title)}
           </h1>
         </div>
       </header>

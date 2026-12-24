@@ -567,7 +567,7 @@ export const blogPosts: BlogPost[] = [
       <div class="text-center bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-8 mt-12">
         <h3 class="text-2xl font-semibold text-dark mb-4">Make a nomination</h3>
         <p class="text-gray-600 mb-6">
-          Submit a nomination for the Early Detection Impact Award at <a href="https://www.earlydetectionresearch.com/award/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">earlydetectionresearch.com/award</a>.
+          Submit a nomination for the Early Detection Impact Award at <a href="https://www.earlydetectionresearch.com/award/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">earlydetectionresearch.com/award</a>
         </p>
         <a href="https://www.earlydetectionresearch.com/award/" target="_blank" rel="noopener noreferrer" class="inline-block bg-primary text-white hover:bg-primary-dark font-semibold py-3 px-8 rounded-lg transition-all duration-300">
           Nominate now

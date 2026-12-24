@@ -29,15 +29,6 @@
 }
 
 @layer utilities {
-  /* Keep Canary yellow for surfaces while using an accessible amber for text. */
-  .text-primary {
-    color: var(--primary-text);
-  }
-
-  .hover\:text-primary:hover {
-    color: var(--primary-text);
-  }
-
   .bg-primary.text-white,
   .bg-primary .text-white,
   .bg-primary .text-white\/90,
@@ -124,18 +115,6 @@ main[tabindex="-1"]:focus {
 }
 
 @layer utilities {
-  .bg-light {
-    background-color: var(--light);
-  }
-  
-  .bg-dark {
-    background-color: var(--dark);
-  }
-  
-  .text-dark {
-    color: var(--dark);
-  }
-  
   /* Biomarker Grid Animation Utilities */
   .biomarker-pulse {
     animation: biomarker-pulse 2s ease-in-out infinite;
@@ -161,22 +140,6 @@ main[tabindex="-1"]:focus {
     -webkit-line-clamp: none;
     -webkit-box-orient: initial;
     overflow: visible;
-  }
-  
-  .text-light {
-    color: var(--light);
-  }
-  
-  .hover\:bg-primary-dark:hover {
-    background-color: hsl(45, 100%, 45%);
-  }
-  
-  .text-primary-dark {
-    color: var(--primary-text);
-  }
-  
-  .hover\:text-primary-dark:hover {
-    color: var(--primary-text);
   }
   
   /* GPU-Accelerated Animations */
@@ -531,7 +494,9 @@ main[tabindex="-1"]:focus {
   --light: var(--paper);
   --foreground: var(--ink);
   --card-foreground: var(--ink);
-  --primary: var(--sun);
+  --primary-rgb: 255 209 56; /* channels of --sun, for translucent tints */
+  --primary: rgb(var(--primary-rgb));
+  --primary-dark: #ffe073;
   --primary-text: var(--sea);
   --primary-foreground: var(--ink);
   --border: var(--line);
@@ -540,7 +505,7 @@ main[tabindex="-1"]:focus {
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { color: var(--ink); text-rendering: optimizeLegibility; }
-main, footer { overflow-wrap: anywhere; }
+main, footer { overflow-wrap: break-word; }
 h1, h2, h3, p { text-wrap: pretty; }
 h1, h2 { letter-spacing: -.035em; text-wrap: balance; }
 button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -650,7 +615,7 @@ main h1, footer h2, .home-page main h2, .news-grid a:first-child h3 {
   letter-spacing: -.042em;
 }
 main h1[class]:not(#article-title) { font-weight: 400; line-height: 1.08; font-size: clamp(2.45rem, 4.7vw, 4.6rem); }
-main #article-title { font-size: clamp(2.15rem, 4vw, 3.75rem); }
+main #article-title { font-size: clamp(2.15rem, 4vw, 3.75rem); font-weight: 400; line-height: 1.12; }
 main h2.text-3xl, main h2.md\:text-4xl, footer h2, .home-page main h2 {
   font: 400 clamp(2rem, 3.2vw, 3.35rem)/1.12 var(--display);
   letter-spacing: -.036em;
@@ -660,12 +625,17 @@ main > section:first-child:has(h1):not(#home) {
   border-bottom: 1px solid var(--line);
   padding-block: clamp(2.5rem, 5.8vw, 5.8rem);
 }
-main > section:first-child h1 + p { font-size: clamp(1rem,1.42vw,1.25rem); line-height: 1.65; }
+/* Every intro paragraph shares one size; later ones must not outgrow the first. */
+main > section:first-child h1 ~ p:not(.text-sm) { font-size: clamp(1rem,1.42vw,1.25rem); line-height: 1.65; }
 main > section:first-child h1 + p:not(.hero-deck) { max-width: 65ch; }
 main > section:first-child .text-center h1 + p { margin-inline: auto; }
-.site-card { border-color: var(--line); }
+/* One fine, even border: a leftover thick left edge reads as a lopsided grey bar. */
+.site-card { border-color: var(--line); border-left-width: 1px; }
 .site-button { max-width: 100%; height: auto; white-space: normal; line-height: 1.45; }
 main [class*="grid"] > *, main .flex > div { min-width: 0; }
+/* Fixed-size bullets, icons and avatars must never be squeezed by long copy. */
+main :is(a, button) > svg,
+main .flex > :is(.w-1\.5, .w-2, .w-3, .w-4, .w-5, .w-6, .w-8, .w-10, .w-12, .w-16) { flex-shrink: 0; }
 main .text-gray-500 { color: #536271; }
 main :is(input,textarea,select) { font-size: 1rem; }
 main .animate-card-hover:hover, main .animate-icon-spin:hover, main .animate-float, main .animate-pulse-glow, main .animate-gradient-shift, main .animate-bounceIn { animation: none; transform: none; box-shadow: none; }
@@ -675,6 +645,8 @@ main .donation-intro .site-button { min-height: 50px; }
 .news-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .8rem 1rem; padding-block: 1.25rem; }
 .news-tools > div:first-child { grid-column: 1 / -1; }
 .news-tools input { background: transparent; }
+/* The surrounding field already shows the focus ring. */
+.news-tools input:focus-visible { outline: none; }
 .news-tools input::-webkit-search-cancel-button { display: none; }
 .news-result { display: grid; grid-template-columns: 1fr auto; gap: .75rem; padding-block: 1.6rem; border-top: 1px solid var(--line); }
 .news-result:first-of-type { border-top: 3px solid var(--sun); }
@@ -695,7 +667,7 @@ main .donation-intro .site-button { min-height: 50px; }
   main .donation-intro .site-button { width: 100%; }
   main > section:first-child:has(h1):not(#home) { padding-block: 2rem; }
   main > section:first-child h1[class]:not(#article-title) { font-size: clamp(2.1rem, 10vw, 2.65rem); }
-  main > section:first-child h1 + p { line-height: 1.55; }
+  main > section:first-child h1 ~ p:not(.text-sm) { line-height: 1.55; }
   main > section:first-child h1.mb-6 { margin-bottom: 1rem; }
   main .program-switcher { margin-top: 1.4rem; }
   main > section:not(#home) .container { padding-inline: 5.5%; }
@@ -866,7 +838,8 @@ body:has(.intro dialog[open]) { overflow: hidden; }
 .program-switcher a[aria-current] { background: var(--ink); color: white; border-color: var(--ink); }
 .program-switcher a[aria-current] svg { color: var(--sun); }
 .article-copy > div:first-child { line-height: 1.8; font-size: clamp(1.04rem, 1.35vw, 1.125rem); }
-.article-copy > div:first-child a { color: var(--sea); text-decoration: underline; text-underline-offset: .18em; }
+.article-copy > div:first-child a:not(.bg-primary) { color: var(--sea); text-decoration: underline; text-underline-offset: .18em; }
+.article-copy > div:first-child a.bg-primary { text-decoration: none; }
 .article-copy > div:first-child :is(h2,h3) { line-height: 1.26; letter-spacing: -.02em; margin-top: 2em; }
 @media (max-width: 640px) {
   .program-switcher { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }

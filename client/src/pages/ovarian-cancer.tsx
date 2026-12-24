@@ -109,28 +109,28 @@ export default function OvarianCancer() {
               <h3 className="text-2xl font-semibold text-dark mb-6">Research Milestones</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2002</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2002</div>
                   <div>
                     <h4 className="font-semibold text-dark">First Biomarker Work</h4>
                     <p className="text-gray-600 text-sm">Funded Dr. Nicole Urban's research at Fred Hutch Cancer Research Center</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2008</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2008</div>
                   <div>
                     <h4 className="font-semibold text-dark">HE4 Validation</h4>
                     <p className="text-gray-600 text-sm">Validated HE4 biomarker improving early detection capabilities</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2011</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2011</div>
                   <div>
                     <h4 className="font-semibold text-dark">Gene Fusion Discovery</h4>
                     <p className="text-gray-600 text-sm">Discovered gene fusion advancing understanding of tumor biology</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2018</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2018</div>
                   <div>
                     <h4 className="font-semibold text-dark">BRCA Partnership</h4>
                     <p className="text-gray-600 text-sm">Launched prevention initiative with BRCA Foundation</p>

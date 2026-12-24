@@ -17,7 +17,7 @@ function DocumentAction({ document }: { document: FinancialDocument }) {
       return (
         <a
           href={document.href ?? undefined}
-          className={`inline-flex min-h-11 items-center rounded-lg bg-[#ffc400] px-4 text-sm font-semibold text-[#242722] hover:bg-[#efd000] ${focusStyle}`}
+          className={`inline-flex min-h-11 items-center self-start rounded-full bg-primary px-5 text-sm font-semibold text-dark transition-colors hover:bg-primary-dark ${focusStyle}`}
         >
           Download {document.formatLabel}
         </a>

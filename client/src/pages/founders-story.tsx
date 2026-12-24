@@ -77,7 +77,7 @@ export default function FoundersStory() {
                   and a biomarker-plus-imaging path to action.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Button asChild className="bg-primary text-dark hover:bg-primary-dark">
                     <a href="#oral-history-2025">
                       Listen to the 2025 Oral History
@@ -270,7 +270,7 @@ export default function FoundersStory() {
                           <h3 className="text-2xl font-semibold text-dark">{episode.title}</h3>
                           <p className="text-gray-600 mt-2">{episode.subtitle}</p>
                         </div>
-                        <Badge variant="outline" className="border-primary/30 text-primary h-fit">
+                        <Badge variant="outline" className="border-primary/30 h-fit w-fit shrink-0 text-primary">
                           {episode.runtime}
                         </Badge>
                       </div>

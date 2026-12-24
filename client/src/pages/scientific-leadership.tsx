@@ -235,7 +235,7 @@ export default function ScientificLeadership() {
                                 href={leader.profileUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+                                className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:text-primary-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
                               >
                                 View institutional profile
                                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
