@@ -343,7 +343,7 @@ export default function Donate() {
                           The earlier we find cancer, the better. Your gift supports early detection research and the work needed to bring breakthroughs to patients.
                         </p>
                         <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                          <div className="flex flex-col items-start gap-1">
+                          <div className="flex flex-col items-stretch gap-1 sm:items-start">
                             <Button asChild className="bg-primary text-dark hover:bg-primary-dark">
                               <a
                                 href={DONORBOX_URL}
@@ -358,7 +358,7 @@ export default function Donate() {
                                 Donate Online <ArrowUpRight size={18} aria-hidden="true" />
                               </a>
                             </Button>
-                            <p className="text-sm text-gray-600">Opens Donorbox in a new tab</p>
+                            <p className="text-center text-sm text-gray-600 sm:text-left">Opens Donorbox in a new tab</p>
                           </div>
                           <Button asChild variant="outline">
                             <a href={`mailto:${DONATE_EMAIL}`}>

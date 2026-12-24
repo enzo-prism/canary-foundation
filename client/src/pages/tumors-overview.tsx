@@ -51,7 +51,7 @@ export default function TumorsOverview() {
             {/* Cancer Programs Grid */}
             <div className="mb-12">
               <h3 className="text-2xl font-semibold text-dark mb-6">Our Cancer Research Programs</h3>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid md:grid-cols-2 gap-8">
                 
                 <Card className="bg-white hover:shadow-lg transition-shadow duration-300 border-2 border-primary/20">
                   <CardContent className="p-6">
@@ -64,7 +64,7 @@ export default function TumorsOverview() {
                     </p>
                     <Link 
                       href="/science/programs/tumors/lung"
-                      className="text-primary hover:text-primary-dark font-semibold flex items-center"
+                      className="text-primary hover:text-primary-dark font-semibold inline-flex min-h-11 items-center"
                     >
                       Learn More <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -82,7 +82,7 @@ export default function TumorsOverview() {
                     </p>
                     <Link 
                       href="/science/programs/tumors/ovarian"
-                      className="text-primary hover:text-primary-dark font-semibold flex items-center"
+                      className="text-primary hover:text-primary-dark font-semibold inline-flex min-h-11 items-center"
                     >
                       Learn More <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -100,7 +100,7 @@ export default function TumorsOverview() {
                     </p>
                     <Link 
                       href="/science/programs/tumors/pancreatic"
-                      className="text-primary hover:text-primary-dark font-semibold flex items-center"
+                      className="text-primary hover:text-primary-dark font-semibold inline-flex min-h-11 items-center"
                     >
                       Learn More <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -118,7 +118,7 @@ export default function TumorsOverview() {
                     </p>
                     <Link 
                       href="/science/programs/tumors/prostate"
-                      className="text-primary hover:text-primary-dark font-semibold flex items-center"
+                      className="text-primary hover:text-primary-dark font-semibold inline-flex min-h-11 items-center"
                     >
                       Learn More <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>

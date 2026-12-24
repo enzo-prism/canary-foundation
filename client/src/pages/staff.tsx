@@ -34,7 +34,7 @@ export default function Staff() {
             <div className="max-w-6xl mx-auto">
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                  <div className="w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center mx-auto md:mx-0 mb-6">
+                  <div className="w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
                     <span className="text-3xl font-bold text-primary">DL</span>
                   </div>
                 </div>
@@ -61,7 +61,7 @@ export default function Staff() {
                 {/* Heidi Auman */}
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                   <div className="order-2 md:order-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Heidi Auman</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Heidi Auman</h2>
                     <p className="text-lg font-semibold text-primary mb-6">Scientific Program Manager</p>
                     <blockquote className="text-lg text-gray-600 italic border-l-4 border-primary pl-6 mb-6">
                       "I want to help the Canary Foundation succeed at the challenge of aligning different disciplines toward the common goal of early cancer detection.
@@ -90,7 +90,7 @@ export default function Staff() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Therese Quinlan</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Therese Quinlan</h2>
                     <p className="text-lg font-semibold text-primary mb-6">Chief Development Officer</p>
                     <blockquote className="text-lg text-gray-600 italic border-l-4 border-primary pl-6">
                       "I joined Canary Foundation to match my deep interest and training in high-impact philanthropy with an organization positioned to create a leap in science and technology to create early detection tests to better the lives for all people with cancer."
@@ -102,7 +102,7 @@ export default function Staff() {
                 {/* Renata Barnes */}
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                   <div className="order-2 md:order-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Renata Barnes</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Renata Barnes</h2>
                     <p className="text-lg font-semibold text-primary mb-6">Donor and Development Services Manager</p>
                     <blockquote className="text-lg text-gray-600 italic border-l-4 border-primary pl-6 mb-6">
                       "I joined the Canary Foundation because I believe that the idea of early detection is the logical approach to solving the problem of cancer that touches all of us. 
@@ -129,7 +129,7 @@ export default function Staff() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Candy Gularte</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Candy Gularte</h2>
                     <p className="text-lg font-semibold text-primary mb-6">Finance and Administrative Manager</p>
                     <blockquote className="text-lg text-gray-600 italic border-l-4 border-primary pl-6 mb-6">
                       "The Mission of Canary is close to my heart after having lost my Dad to lung cancer at an early age.

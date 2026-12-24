@@ -104,17 +104,6 @@ export default function CanaryScience() {
                     <div className="text-sm text-primary font-semibold">Active Studies: 3</div>
                   </CardContent>
                 </Card>
-
-                <Card className="bg-white shadow-lg border-l-4 border-primary">
-                  <CardContent className="p-8">
-                    <h3 className="text-xl font-bold text-dark mb-4">Lung Cancer Program</h3>
-                    <p className="text-gray-600 mb-4">
-                      Never-smoker biomarkers, MD Anderson partnerships, 
-                      and community outreach initiatives.
-                    </p>
-                    <div className="text-sm text-primary font-semibold">Active Studies: 3</div>
-                  </CardContent>
-                </Card>
               </div>
             </div>
           </div>

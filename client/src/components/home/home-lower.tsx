@@ -98,7 +98,7 @@ export function HomeLower() {
                     </div>
                   </div>
                   
-                  <div className="flex flex-col gap-5 sm:flex-row">
+                  <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 bg-yellow-100 rounded-2xl flex items-center justify-center flex-shrink-0">
                       <Stethoscope aria-hidden="true" strokeWidth={1.7} className="w-5 h-5 text-dark" />
                     </div>
@@ -126,7 +126,7 @@ export function HomeLower() {
                     </div>
                   </div>
                   
-                  <div className="flex flex-col gap-5 sm:flex-row">
+                  <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 bg-yellow-100 rounded-2xl flex items-center justify-center flex-shrink-0">
                       <HandHeart aria-hidden="true" strokeWidth={1.7} className="w-5 h-5 text-dark" />
                     </div>

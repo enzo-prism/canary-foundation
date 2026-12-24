@@ -114,28 +114,28 @@ export default function PancreaticCancer() {
               <h3 className="text-2xl font-semibold text-dark mb-6">Research Milestones</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2005</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2005</div>
                   <div>
                     <h4 className="font-semibold text-dark">Program Established</h4>
                     <p className="text-gray-600 text-sm">First Scientific Symposium and pancreatic cancer team formed</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2006</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2006</div>
                   <div>
                     <h4 className="font-semibold text-dark">Gene Mutations Discovered</h4>
                     <p className="text-gray-600 text-sm">Advanced understanding of genetic factors in pancreatic cancer</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2011</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2011</div>
                   <div>
                     <h4 className="font-semibold text-dark">Microbubble Technology Developed</h4>
                     <p className="text-gray-600 text-sm">Revolutionary imaging for sub-millimeter tumor detection</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
-                  <div className="text-primary font-bold">2024</div>
+                  <div className="shrink-0 text-primary font-bold tabular-nums">2024</div>
                   <div>
                     <h4 className="font-semibold text-dark">POCUS Advancement</h4>
                     <p className="text-gray-600 text-sm">Point-of-care ultrasound for accessible screening</p>

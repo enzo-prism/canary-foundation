@@ -13,6 +13,7 @@ export default function StanfordForScientists() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <main id="main-content" tabIndex={-1}>
       
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/10 to-white py-16 md:py-24">
@@ -20,7 +21,7 @@ export default function StanfordForScientists() {
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-dark mb-6">For Scientists</h1>
             <p className="text-xl text-gray-600 leading-relaxed">
-              If you want to get involved or learn more about the research at the Canary Center at Stanford, please visit our website. Open positions are posted here. You may contact our faculty members directly. For more general information please contact us at: canarycenter@stanford.edu
+              If you want to get involved or learn more about the research at the Canary Center at Stanford, please visit <a className="text-primary underline underline-offset-4" href="https://canarycenter.stanford.edu/" target="_blank" rel="noopener noreferrer">our website</a>. Open positions are posted here. You may contact our faculty members directly. For more general information please contact us at: <a className="text-primary underline underline-offset-4" href="mailto:canarycenter@stanford.edu">canarycenter@stanford.edu</a>
             </p>
           </div>
         </div>
@@ -239,7 +240,7 @@ export default function StanfordForScientists() {
               <p className="text-gray-600 mb-6">
                 Join us in the fight against cancer through groundbreaking early detection research.
               </p>
-              <div className="flex justify-center space-x-4">
+              <div className="flex flex-wrap justify-center gap-3">
                 <Button 
                   className="bg-primary text-white hover:bg-primary-dark"
                   onClick={() => window.open('https://canarycenter.stanford.edu/', '_blank', 'noopener,noreferrer')}
@@ -259,6 +260,7 @@ export default function StanfordForScientists() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

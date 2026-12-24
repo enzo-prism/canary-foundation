@@ -13,6 +13,7 @@ export default function FHCC() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <main id="main-content" tabIndex={-1}>
       
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/10 to-white py-16 md:py-24">
@@ -275,6 +276,7 @@ export default function FHCC() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

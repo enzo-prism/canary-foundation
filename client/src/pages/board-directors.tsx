@@ -42,7 +42,7 @@ export default function BoardDirectors() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Michael Ball</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Michael Ball</h2>
                     <p className="text-lg font-semibold text-primary mb-6">CEO, Contextual Genomics</p>
                     <p className="text-base text-gray-500 mb-4">Canary Audit Committee</p>
                   </div>
@@ -51,7 +51,7 @@ export default function BoardDirectors() {
                 {/* Kevin Kennedy */}
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                   <div className="order-2 md:order-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Kevin Kennedy</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Kevin Kennedy</h2>
                     <p className="text-lg font-semibold text-primary mb-6">President, Senior Managing Director, Blue Ridge Partners</p>
                     <p className="text-base text-gray-500 mb-6">Canary Audit Committee, Chair</p>
                     <blockquote className="text-lg text-gray-600 italic border-l-4 border-primary pl-6 mb-6">
@@ -77,7 +77,7 @@ export default function BoardDirectors() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Don Listwin</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Don Listwin</h2>
                     <p className="text-lg font-semibold text-primary mb-6">{DON_LISTWIN_TITLE}</p>
                     <p className="text-gray-600 leading-relaxed mb-6">
                       Don Listwin is a 30-year veteran of the technology industry. Currently Don is acting President and CEO of ISchemaView and head of Listwin Ventures; investing in the future. Don has served as CEO of Sana Security, Openwave, and had been the #2 executive at Cisco Systems. Today, in addition to his work at the foundation, he serves on the board of directors of several private and public companies including POET Technologies and Robin Systems.
@@ -91,7 +91,7 @@ export default function BoardDirectors() {
                 {/* Dale Jantzen */}
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                   <div className="order-2 md:order-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Dale Jantzen</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Dale Jantzen</h2>
                     <p className="text-lg font-semibold text-primary mb-6">Board Member</p>
                     <p className="text-gray-600 leading-relaxed">
                       Dale has over 20 years of product management and marketing experience in the telecommunications industry. He most recently served as the President of the San Jose Grand Prix for three years. Dale earned his BSEE at the University of Saskatchewan in 1982. For the next eight years, he served as Marketing Director for Develcon Electronics. Dale then moved on to hold similar positions at Alberta Microelectronics Center and then at Sci-Tec Instruments Ltd.
@@ -115,7 +115,7 @@ export default function BoardDirectors() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-bold text-dark mb-2">Hilary Valentine</h3>
+                    <h2 className="text-2xl md:text-3xl font-bold text-dark mb-2">Hilary Valentine</h2>
                     <p className="text-lg font-semibold text-primary mb-6">Board Member</p>
                     <p className="text-gray-600 leading-relaxed">
                       Hilary Valentine is a partner at Black & White Design and serves on the Board of Directors of the Valentine Family Foundation. She is co-Founder of Belize Kids with the mission of improving lives for children in Belize. She also serves on the Emeritus Board of Breast Cancer Connections. Hilary is the Chair of the Room to Read Emeritus Board after serving on the Room to Read board of directors from 2003 to 2012 and helped lead the Board of Directors from 2005 to 2008.

@@ -50,7 +50,7 @@ export default function AboutOverview() {
                   </p>
                   <Link
                     href="/oral-history"
-                    className="inline-flex items-center gap-2 mt-6 text-primary font-semibold hover:text-primary-dark transition-colors"
+                    className="inline-flex min-h-11 items-center gap-2 mt-4 text-primary font-semibold hover:text-primary-dark transition-colors"
                   >
                     Read the Founder & Oral History page
                     <ArrowRight className="w-4 h-4" />

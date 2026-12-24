@@ -146,12 +146,12 @@ export default function BlogPost() {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               {/* Breadcrumbs */}
-              <nav className="mb-6 flex min-w-0 items-center text-sm text-gray-600">
-                <Link href="/" className="hover:text-primary transition-colors">
+              <nav aria-label="Breadcrumb" className="mb-6 flex min-w-0 items-center text-sm text-gray-600">
+                <Link href="/" className="-my-3 shrink-0 py-3 transition-colors hover:text-primary">
                   Home
                 </Link>
                 <ChevronRight className="mx-2 h-4 w-4 shrink-0" />
-                <Link href="/blog" className="hover:text-primary transition-colors">
+                <Link href="/blog" className="-my-3 shrink-0 py-3 transition-colors hover:text-primary">
                   News
                 </Link>
                 <ChevronRight className="mx-2 h-4 w-4 shrink-0" />
@@ -239,8 +239,8 @@ export default function BlogPost() {
                             <User className="w-8 h-8 text-white" />
                           </div>
                           <div>
-                            <h3 className="font-semibold text-dark mb-2">About {post.author}</h3>
-                            <p className="text-gray-600 text-sm">{post.authorBio}</p>
+                            <h2 className="!mb-2 !mt-0 text-lg font-semibold text-dark">About {post.author}</h2>
+                            <p className="!my-0 text-sm text-gray-600">{post.authorBio}</p>
                           </div>
                         </div>
                       </CardContent>
@@ -253,7 +253,7 @@ export default function BlogPost() {
                   {/* Share Buttons */}
                   <Card>
                     <CardContent className="p-6">
-                      <h3 className="font-semibold text-dark mb-4">Share Article</h3>
+                      <h2 className="mb-4 text-base font-semibold text-dark">Share Article</h2>
                       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                         <Button
                           variant="outline"
@@ -307,7 +307,7 @@ export default function BlogPost() {
                   {/* Reading Stats */}
                   <Card>
                     <CardContent className="p-6">
-                      <h3 className="font-semibold text-dark mb-4">Article Info</h3>
+                      <h2 className="mb-4 text-base font-semibold text-dark">Article Info</h2>
                       <div className="space-y-3 text-sm">
                         <div className="flex items-center justify-between">
                           <span className="text-gray-600">Reading Time</span>
@@ -340,9 +340,9 @@ export default function BlogPost() {
                             <ChevronLeft className="w-6 h-6 text-primary" />
                             <div className="flex-1">
                               <p className="text-sm text-gray-600 mb-1">Previous Article</p>
-                              <h4 className="font-semibold text-dark line-clamp-2">
+                              <p className="font-semibold text-dark">
                                 {prevPost.title}
-                              </h4>
+                              </p>
                             </div>
                           </div>
                         </CardContent>
@@ -359,9 +359,9 @@ export default function BlogPost() {
                           <div className="flex items-center gap-4">
                             <div className="flex-1 text-right">
                               <p className="text-sm text-gray-600 mb-1">Next Article</p>
-                              <h4 className="font-semibold text-dark line-clamp-2">
+                              <p className="font-semibold text-dark">
                                 {nextPost.title}
-                              </h4>
+                              </p>
                             </div>
                             <ChevronRight className="w-6 h-6 text-primary" />
                           </div>

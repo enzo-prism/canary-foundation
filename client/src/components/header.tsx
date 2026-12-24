@@ -220,7 +220,7 @@ export default function Header() {
             </Link>
             <div className="hidden items-center gap-1 xl:flex desktop-nav">
               <Link href="/" className={`${topLink} ${location === "/" ? "bg-black/[0.04]" : ""}`} aria-current={location === "/" ? "page" : undefined}>Home</Link>
-              <Link href="/blog" className={`${topLink} ${pathIsActive(location, "/blog") ? "bg-black/[0.04]" : ""}`} aria-current={location === "/blog" ? "page" : undefined}>News</Link>
+              <Link href="/blog" className={`${topLink} ${pathIsActive(location, "/blog") ? "bg-[#eef4f4] text-[#07576a]" : ""}`} aria-current={location === "/blog" ? "page" : undefined}>News</Link>
               {Object.entries(navigationStructure).map(([name, section]) => {
                 const id = `desktop-${name.toLowerCase().replace(/\s+/g, "-")}`;
                 if (name === "Canary Approach") {
@@ -229,11 +229,12 @@ export default function Header() {
                 const isOpen = openDropdown === name;
                 const details = sectionDetails[name as keyof typeof sectionDetails];
                 const Icon = details.icon;
-                const active = section.items.some((item) => pathIsActive(location, item.path));
+                // Oral History has its own top-level link, so only that one is marked.
+                const active = location !== "/oral-history" && section.items.some((item) => pathIsActive(location, item.path));
                 return (
                   <div key={name}>
                     <button ref={(element) => { desktopButtonRefs.current[name] = element; }} type="button"
-                      className={`${topLink} gap-1.5 ${active || isOpen ? "bg-[#ffc400]/15" : ""}`}
+                      className={`${topLink} gap-1.5 ${active || isOpen ? "bg-[#eef4f4] text-[#07576a]" : ""}`}
                       aria-expanded={isOpen} aria-controls={id}
                       onClick={() => setOpenDropdown(isOpen ? null : name)}
                       onKeyDown={(event) => {
